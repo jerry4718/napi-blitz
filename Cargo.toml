@@ -5,6 +5,7 @@ members = [
     "crates/napi-inherit-test"
 ]
 resolver = "2"
+exclude = ["external/blitz"]
 
 [package]
 authors = ["ZhangChao <jerry4718@qq.com>"]
@@ -120,14 +121,14 @@ napi-build = "2.4.1"
 # Apply with: cargo build --release (uses [patch.crates-io.git] overrides below)
 # To switch: comment out the path patches above and uncomment the git ones.
 [patch.crates-io]
-blitz = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
-blitz-dom = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
-blitz-traits = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
-blitz-html = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
-blitz-net = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
-blitz-paint = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
-blitz-shell = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
-stylo_taffy = { git = "https://github.com/jerry4718/blitz.git", rev = "49bacf0d0162fe941431e8cf4aa997f4f119dd46" }
+blitz = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+blitz-dom = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+blitz-traits = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+blitz-html = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+blitz-net = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+blitz-paint = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+blitz-shell = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+stylo_taffy = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
 #taffy = { git = "https://github.com/jerry4718/taffy.git", rev = "4ae4219b34e0ad22fd907cb1a7fa9a68c1ea1621" }
 
 #[patch.crates-io]

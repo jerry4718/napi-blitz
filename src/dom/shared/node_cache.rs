@@ -308,7 +308,7 @@ mod da {
 
         for &child_id in &*node.children {
             out.push_str(&node_tree_string_inner(
-                node.try_with(child_id),
+                node.tree().get(child_id),
                 level + 1,
                 max_level,
                 false,
