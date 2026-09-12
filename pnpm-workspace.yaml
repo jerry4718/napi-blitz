@@ -18,7 +18,7 @@ minimumReleaseAgeExclude:
   - '@ylcc/napi-blitz-win32-x64-msvc@0.3.223'
 
 catalog:
-  "@napi-rs/cli": ^3.8.6
+  "@napi-rs/cli": ^3.9.1
   "@oxc-node/core": ^0.1.0
   "@types/node": ^22.20.1
   "ava": ^8.0.1

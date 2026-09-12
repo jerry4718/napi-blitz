@@ -66,8 +66,8 @@ rfd = { workspace = true }
 log = { workspace = true }
 
 [workspace.dependencies]
-napi = { version = "3.12.2", features = ["napi6", "async"] }
-napi-derive = "3.6.3"
+napi = { version = "3.12.4", features = ["napi6", "async"] }
+napi-derive = "3.6.5"
 napi-helpers = { path = "crates/napi-helpers" }
 napi-inherit-proc = { path = "crates/napi-inherit-proc" }
 
@@ -115,7 +115,7 @@ default-features = false
 features = ["native-tls-vendored"]
 
 [build-dependencies]
-napi-build = "2.4.1"
+napi-build = "2.4.2"
 
 # Release builds use the git source instead of the local path.
 # Apply with: cargo build --release (uses [patch.crates-io.git] overrides below)

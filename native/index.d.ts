@@ -227,9 +227,7 @@ export declare class VideoModeInfo {
  * Pass it to APIs that need a parent window, such as `WindowOptions.parentWindow()`,
  * or to `rfd` dialog calls.
  */
-export declare class WindowHandle {
-
-}
+export declare class WindowHandle {}
 
 /**
  * Options accepted by `BlitzApp.openWindow`. Construct via
@@ -438,6 +436,7 @@ export declare function setListenerOps(ops: ListenerOps): void
  * async pump loop, so `BlitzApp.pumpLoop` can forward to it.
  */
 export declare function setPumpAppLoop(pumpAppLoop: object): void
+
 export declare class AttributesHandlerClass {
   constructor()
   /** The `get` trap: the attribute's value, or `undefined` when absent. */
@@ -1103,152 +1102,122 @@ export declare class WindowClass extends EventTarget {
   cancelAnimationFrame(handle: number): void
 }
 
-export type AttributesHandler =
-  InstanceType<typeof AttributesHandlerClass>;
+export type AttributesHandler = InstanceType<typeof AttributesHandlerClass>;
 
 export declare const AttributesHandler: ClassType<typeof AttributesHandlerClass>;
 
-export type BlitzApp =
-  InstanceType<typeof BlitzAppClass>;
+export type BlitzApp = InstanceType<typeof BlitzAppClass>;
 
 export declare const BlitzApp: ClassType<typeof BlitzAppClass>;
 
-export type CharacterData =
-  InstanceType<typeof CharacterDataClass>;
+export type CharacterData = InstanceType<typeof CharacterDataClass>;
 
 export declare const CharacterData: ClassType<typeof CharacterDataClass>;
 
-export type Comment =
-  InstanceType<typeof CommentClass>;
+export type Comment = InstanceType<typeof CommentClass>;
 
 export declare const Comment: ClassType<typeof CommentClass>;
 
-export type CompositionEvent =
-  InstanceType<typeof CompositionEventClass>;
+export type CompositionEvent = InstanceType<typeof CompositionEventClass>;
 
 export declare const CompositionEvent: ClassType<typeof CompositionEventClass>;
 
-export type CustomEvent =
-  InstanceType<typeof CustomEventClass>;
+export type CustomEvent = InstanceType<typeof CustomEventClass>;
 
 export declare const CustomEvent: ClassType<typeof CustomEventClass>;
 
-export type Document =
-  InstanceType<typeof DocumentClass>;
+export type Document = InstanceType<typeof DocumentClass>;
 
 export declare const Document: ClassType<typeof DocumentClass>;
 
-export type Element =
-  InstanceType<typeof ElementClass>;
+export type Element = InstanceType<typeof ElementClass>;
 
 export declare const Element: ClassType<typeof ElementClass>;
 
-export type Event =
-  InstanceType<typeof EventClass>;
+export type Event = InstanceType<typeof EventClass>;
 
 export declare const Event: ClassType<typeof EventClass>;
 
-export type EventTarget =
-  InstanceType<typeof EventTargetClass>;
+export type EventTarget = InstanceType<typeof EventTargetClass>;
 
 export declare const EventTarget: ClassType<typeof EventTargetClass>;
 
-export type FocusEvent =
-  InstanceType<typeof FocusEventClass>;
+export type FocusEvent = InstanceType<typeof FocusEventClass>;
 
 export declare const FocusEvent: ClassType<typeof FocusEventClass>;
 
-export type FontFace =
-  InstanceType<typeof FontFaceClass>;
+export type FontFace = InstanceType<typeof FontFaceClass>;
 
 export declare const FontFace: ClassType<typeof FontFaceClass>;
 
-export type FontFaceSet =
-  InstanceType<typeof FontFaceSetClass>;
+export type FontFaceSet = InstanceType<typeof FontFaceSetClass>;
 
 export declare const FontFaceSet: ClassType<typeof FontFaceSetClass>;
 
-export type HTMLBodyElement =
-  InstanceType<typeof HTMLBodyElementClass>;
+export type HTMLBodyElement = InstanceType<typeof HTMLBodyElementClass>;
 
 export declare const HTMLBodyElement: ClassType<typeof HTMLBodyElementClass>;
 
-export type HTMLDocument =
-  InstanceType<typeof HTMLDocumentClass>;
+export type HTMLDocument = InstanceType<typeof HTMLDocumentClass>;
 
 export declare const HTMLDocument: ClassType<typeof HTMLDocumentClass>;
 
-export type HTMLElement =
-  InstanceType<typeof HTMLElementClass>;
+export type HTMLElement = InstanceType<typeof HTMLElementClass>;
 
 export declare const HTMLElement: ClassType<typeof HTMLElementClass>;
 
-export type HTMLHtmlElement =
-  InstanceType<typeof HTMLHtmlElementClass>;
+export type HTMLHtmlElement = InstanceType<typeof HTMLHtmlElementClass>;
 
 export declare const HTMLHtmlElement: ClassType<typeof HTMLHtmlElementClass>;
 
-export type HTMLInputElement =
-  InstanceType<typeof HTMLInputElementClass>;
+export type HTMLInputElement = InstanceType<typeof HTMLInputElementClass>;
 
 export declare const HTMLInputElement: ClassType<typeof HTMLInputElementClass>;
 
-export type HTMLTextAreaElement =
-  InstanceType<typeof HTMLTextAreaElementClass>;
+export type HTMLTextAreaElement = InstanceType<typeof HTMLTextAreaElementClass>;
 
 export declare const HTMLTextAreaElement: ClassType<typeof HTMLTextAreaElementClass>;
 
-export type InputEvent =
-  InstanceType<typeof InputEventClass>;
+export type InputEvent = InstanceType<typeof InputEventClass>;
 
 export declare const InputEvent: ClassType<typeof InputEventClass>;
 
-export type KeyboardEvent =
-  InstanceType<typeof KeyboardEventClass>;
+export type KeyboardEvent = InstanceType<typeof KeyboardEventClass>;
 
 export declare const KeyboardEvent: ClassType<typeof KeyboardEventClass>;
 
-export type MessageEvent =
-  InstanceType<typeof MessageEventClass>;
+export type MessageEvent = InstanceType<typeof MessageEventClass>;
 
 export declare const MessageEvent: ClassType<typeof MessageEventClass>;
 
-export type MouseEvent =
-  InstanceType<typeof MouseEventClass>;
+export type MouseEvent = InstanceType<typeof MouseEventClass>;
 
 export declare const MouseEvent: ClassType<typeof MouseEventClass>;
 
-export type Node =
-  InstanceType<typeof NodeClass>;
+export type Node = InstanceType<typeof NodeClass>;
 
 export declare const Node: ClassType<typeof NodeClass>;
 
-export type PointerEvent =
-  InstanceType<typeof PointerEventClass>;
+export type PointerEvent = InstanceType<typeof PointerEventClass>;
 
 export declare const PointerEvent: ClassType<typeof PointerEventClass>;
 
-export type StyleHandler =
-  InstanceType<typeof StyleHandlerClass>;
+export type StyleHandler = InstanceType<typeof StyleHandlerClass>;
 
 export declare const StyleHandler: ClassType<typeof StyleHandlerClass>;
 
-export type Text =
-  InstanceType<typeof TextClass>;
+export type Text = InstanceType<typeof TextClass>;
 
 export declare const Text: ClassType<typeof TextClass>;
 
-export type UIEvent =
-  InstanceType<typeof UIEventClass>;
+export type UIEvent = InstanceType<typeof UIEventClass>;
 
 export declare const UIEvent: ClassType<typeof UIEventClass>;
 
-export type WheelEvent =
-  InstanceType<typeof WheelEventClass>;
+export type WheelEvent = InstanceType<typeof WheelEventClass>;
 
 export declare const WheelEvent: ClassType<typeof WheelEventClass>;
 
-export type Window =
-  InstanceType<typeof WindowClass>;
+export type Window = InstanceType<typeof WindowClass>;
 
 export declare const Window: ClassType<typeof WindowClass>;
