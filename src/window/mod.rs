@@ -31,7 +31,7 @@ use crate::{
     events::base::EventTargetLayer,
     window::util::{parse_dimension, parse_window_buttons},
 };
-use blitz::dom::DEFAULT_CSS;
+use blitz::dom::UserAgentStylesheet;
 use napi::{
     Env, Error, Result,
     bindgen_prelude::{BigInt, FnArgs, Function, Object, PromiseRaw, Uint8Array, Undefined},
@@ -168,7 +168,8 @@ impl WindowLayer {
         if self.state.borrow().closed {
             return Err(Error::from_reason("window is closed"));
         }
-        let new_shared = build_shared_document(env, &html, vec![DEFAULT_CSS.to_string()])?;
+        let new_shared =
+            build_shared_document(env, &html, vec![UserAgentStylesheet::default_sheet()])?;
 
         // Rebind the window entry to the new document, carrying over the
         // live viewport. Pure Rust, so the state borrow is not held

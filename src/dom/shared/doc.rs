@@ -13,8 +13,8 @@ use crate::dom::{
 };
 use blitz::{
     dom::{
-        BULLET_FONT, BaseDocument, DEFAULT_CSS, DocGuard, DocGuardMut, Document as BlitzDocument,
-        DocumentConfig, EventDriver, FontContext, NodeId,
+        BULLET_FONT, BaseDocument, DocGuard, DocGuardMut, Document as BlitzDocument,
+        DocumentConfig, EventDriver, FontContext, NodeId, UserAgentStylesheet,
     },
     html::{DocumentHtmlParser, HtmlProvider},
     traits::events::UiEvent,
@@ -394,7 +394,7 @@ impl BlitzDocument for WindowDocument {
 pub(crate) fn build_shared_document(
     env: &Env,
     html: &str,
-    ua_stylesheets: Vec<String>,
+    ua_stylesheets: Vec<UserAgentStylesheet>,
 ) -> Result<Rc<SharedDocument>> {
     let mut font_ctx = FontContext::new();
     font_ctx
@@ -409,7 +409,7 @@ pub(crate) fn build_shared_document(
 
     let doc_config = DocumentConfig {
         html_parser_provider: Some(Arc::new(HtmlProvider) as _),
-        ua_stylesheets: Some(ua_stylesheets),
+        ua_stylesheets,
         font_ctx: Some(font_ctx),
         ..DocumentConfig::default()
     };
@@ -442,8 +442,14 @@ pub fn create_document<'env>(
         .unwrap_or_else(|| DEFAULT_HTML.to_string());
     let ua_stylesheets = config
         .as_ref()
-        .and_then(|c| c.ua_stylesheets.clone())
-        .unwrap_or_else(|| vec![DEFAULT_CSS.to_string()]);
+        .and_then(|c| c.ua_stylesheets.as_ref())
+        .map(|sheets| {
+            sheets
+                .iter()
+                .map(|css| UserAgentStylesheet::parse(css))
+                .collect()
+        })
+        .unwrap_or_else(|| vec![UserAgentStylesheet::default_sheet()]);
 
     let shared_doc = build_shared_document(env, &base_html, ua_stylesheets)?;
 

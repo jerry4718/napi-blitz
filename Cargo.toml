@@ -12,6 +12,7 @@ authors = ["ZhangChao <jerry4718@qq.com>"]
 edition = "2024"
 name = "napi_blitz"
 version = "0.3.223"
+rust-version = "1.91.0"
 
 [lib]
 crate-type = ["cdylib"]
@@ -72,33 +73,33 @@ napi-derive-backend = { version = "6.1.6", features = ["type-def"] }
 napi-helpers = { path = "crates/napi-helpers" }
 napi-inherit-proc = { path = "crates/napi-inherit-proc" }
 
-winit = "=0.31.0-beta.2"
+winit = "=0.31.0-beta.3"
 
-blitz = { version = "=0.3.0-beta.2", default-features = false, features = ["net"] }
+blitz = { version = "=0.3.0-beta.4", default-features = false, features = ["net"] }
 # Depend on blitz-dom directly with `system_fonts` enabled. Cargo unifies
 # features across all dependents, so the `blitz` crate's internal
 # `blitz-dom` dependency picks up `system_fonts` too. Without this,
 # fontique does not register system fonts and text renders as empty boxes.
-blitz-dom = { version = "=0.3.0-beta.2", default-features = false, features = ["system-fonts"] }
+blitz-dom = { version = "=0.3.0-beta.4", default-features = false, features = ["system-fonts"] }
 # Stylo / selectors, pinned to the same versions blitz uses so the
 # trait impls in blitz-dom's private `stylo` module (which are written
 # against `&Node`) line up with the crates we call directly. The stylo
 # crate's lib name is `style`, so we import it under that name to match
 # blitz's own usage.
-style = { version = "0.20.0", package = "stylo" }
-selectors = { version = "0.40.0" }
+style = { version = "0.22.0", package = "stylo" }
+selectors = { version = "0.41.0" }
 
-anyrender = { version = "0.13.0" }
-anyrender_skia = { version = "0.11.0" }
-anyrender_vello = { version = "0.14.0" }
-anyrender_vello_cpu = { version = "0.17.0" }
-anyrender_vello_hybrid = { version = "0.10.0" }
+anyrender = { version = "0.14.0" }
+anyrender_skia = { version = "0.12.0" }
+anyrender_vello = { version = "0.15.0" }
+anyrender_vello_cpu = { version = "0.18.0" }
+anyrender_vello_hybrid = { version = "0.11.0" }
 
-parley = { version = "0.11.1", default-features = false, features = ["std"] }
+parley = { version = "0.12.0", default-features = false, features = ["std"] }
 # Avoid pkg-config for cross-compiled Linux/FreeBSD builds. fontique's
 # fontconfig-dlopen feature enables yeslogic-fontconfig-sys/dlopen, so the
 # native library is loaded at runtime instead of discovered at build time.
-fontique = { version = "0.11.1", features = ["fontconfig-dlopen"] }
+fontique = { version = "0.12.0", features = ["fontconfig-dlopen"] }
 
 # Force icu_provider to use the `log` framework instead of bare `eprintln!`
 # in debug builds, so ICU4X data errors can be filtered.
@@ -122,14 +123,21 @@ napi-build = "2.6.0"
 # Apply with: cargo build --release (uses [patch.crates-io.git] overrides below)
 # To switch: comment out the path patches above and uncomment the git ones.
 [patch.crates-io]
-blitz = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
-blitz-dom = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
-blitz-traits = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
-blitz-html = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
-blitz-net = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
-blitz-paint = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
-blitz-shell = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
-stylo_taffy = { git = "https://github.com/jerry4718/blitz.git", rev = "3a81935b5e31811d77492e64392bbd5bbe92d97c" }
+stylo = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo" }
+stylo_traits = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo_traits" }
+stylo_atoms = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo_atoms" }
+stylo_config = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo_static_prefs" }
+stylo_dom = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo_dom" }
+selectors = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "selectors" }
+
+blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
+blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
+blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
+blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
+blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
+blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
+stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "1c5265a8b3985e1ec05044a115b2ec6266e3fa91" }
 #taffy = { git = "https://github.com/jerry4718/taffy.git", rev = "4ae4219b34e0ad22fd907cb1a7fa9a68c1ea1621" }
 
 #[patch.crates-io]
