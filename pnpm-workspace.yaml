@@ -16,12 +16,13 @@ minimumReleaseAgeExclude:
   - '@ylcc/napi-blitz-linux-x64-musl@0.3.223'
   - '@ylcc/napi-blitz-win32-arm64-msvc@0.3.223'
   - '@ylcc/napi-blitz-win32-x64-msvc@0.3.223'
+  - tsdown@0.23.2
 
 catalog:
-  "@napi-rs/cli": ^3.9.1
+  "@napi-rs/cli": ^3.10.9
   "@oxc-node/core": ^0.1.0
   "@types/node": ^22.20.1
   "ava": ^8.0.1
   "cross-env": ^10.1.0
-  "tsdown": ^0.22.14
+  "tsdown": ^0.23.2
   "typescript": ^6.0.3

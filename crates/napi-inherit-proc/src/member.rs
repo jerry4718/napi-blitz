@@ -249,11 +249,10 @@ impl Member {
                         })?;
                     }
                 } else if has_receiver {
-                    let takes_mut = f
-                        .sig
-                        .receiver()
-                        .map(|r| r.mutability.is_some())
-                        .unwrap_or(false);
+                    let takes_mut = matches!(
+                        f.sig.receiver().map(|r| &r.kind),
+                        Some(syn::ReceiverKind::Reference(_, _, Some(_)))
+                    );
                     let slot = if takes_mut {
                         quote! { napi_helpers::inherits::with_own_mut::<#self_ty, _> }
                     } else {
@@ -408,14 +407,10 @@ impl Member {
         // static one. A `#[layer(this)]` member has no receiver but is still
         // an instance member, so it type-defs as one.
         let fn_self = if let Some(recv) = f.sig.receiver() {
-            if recv.reference.is_some() {
-                if recv.mutability.is_some() {
-                    Some(FnSelf::MutRef)
-                } else {
-                    Some(FnSelf::Ref)
-                }
-            } else {
-                Some(FnSelf::Value)
+            match recv.kind {
+                syn::ReceiverKind::Reference(_, _, Some(_)) => Some(FnSelf::MutRef),
+                syn::ReceiverKind::Reference(..) => Some(FnSelf::Ref),
+                _ => Some(FnSelf::Value),
             }
         } else if *this_injectable {
             Some(FnSelf::Ref)
