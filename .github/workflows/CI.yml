@@ -28,11 +28,11 @@ jobs:
     name: Lint
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - name: Setup node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: 'pnpm'
@@ -67,7 +67,7 @@ jobs:
       fail-fast: false
       matrix:
         settings:
-          - host: macos-14
+          - host: macos-15
             target: x86_64-apple-darwin
             build: pnpm run build:native --target x86_64-apple-darwin && pnpm run build:ts
           - host: windows-2022
@@ -84,7 +84,7 @@ jobs:
           - host: ubuntu-22.04
             target: x86_64-unknown-linux-musl
             build: pnpm run build:native --target x86_64-unknown-linux-musl -x && pnpm run build:ts
-          - host: macos-14
+          - host: macos-15
             target: aarch64-apple-darwin
             build: pnpm run build:native --target aarch64-apple-darwin && pnpm run build:ts
           - host: ubuntu-22.04
@@ -117,11 +117,11 @@ jobs:
     name: stable - ${{ matrix.settings.target }} - node@22
     runs-on: ${{ matrix.settings.host }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - name: Setup node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -131,7 +131,7 @@ jobs:
           toolchain: stable
           targets: ${{ matrix.settings.target }}
       - name: Cache cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry/index/
@@ -171,7 +171,7 @@ jobs:
         shell: bash
       # TODO(i686): Re-enable with the i686-pc-windows-msvc build matrix entry.
       # - name: Setup node x86
-      #   uses: actions/setup-node@v6
+      #   uses: actions/setup-node@v7
       #   if: matrix.settings.target == 'i686-pc-windows-msvc'
       #   with:
       #     node-version: 22
@@ -181,7 +181,7 @@ jobs:
         run: ${{ matrix.settings.build }}
         shell: bash
       - name: Upload artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         if: matrix.settings.target != 'wasm32-wasip1-threads'
         with:
           name: bindings-${{ matrix.settings.target }}
@@ -189,7 +189,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         if: matrix.settings.target == 'wasm32-wasip1-threads'
         with:
           name: bindings-${{ matrix.settings.target }}
@@ -199,7 +199,7 @@ jobs:
     runs-on: ubuntu-22.04
     name: Build FreeBSD
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build
         id: build
         uses: cross-platform-actions/action@v0.30.0
@@ -239,7 +239,7 @@ jobs:
             rm -rf node_modules
             rm -rf target
       - name: Upload artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: bindings-freebsd
           path: native/${{ env.APP_NAME }}.*.node
@@ -255,10 +255,10 @@ jobs:
           - host: windows-2022
             target: x86_64-pc-windows-msvc
             architecture: x64
-          - host: macos-14
+          - host: macos-15
             target: x86_64-apple-darwin
             architecture: x64
-          - host: macos-14
+          - host: macos-15
             target: aarch64-apple-darwin
             architecture: arm64
         node:
@@ -266,14 +266,14 @@ jobs:
           - '22'
     runs-on: ${{ matrix.settings.host }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           # pnpm 11 requires Node >= 22.13 because it uses the built-in node:sqlite module.
           version: ${{ matrix.node == '20' && '10.23.0' || '11.8.0' }}
       - name: Setup node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
@@ -281,7 +281,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Download artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: bindings-${{ matrix.settings.target }}
           path: native
@@ -314,14 +314,14 @@ jobs:
           - '22'
     runs-on: ${{ contains(matrix.target, 'aarch64') && 'ubuntu-22.04-arm' || 'ubuntu-22.04' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           # pnpm 11 requires Node >= 22.13 because it uses the built-in node:sqlite module.
           version: ${{ matrix.node == '20' && '10.23.0' || '11.8.0' }}
       - name: Setup node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
@@ -349,7 +349,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --force
       - name: Download artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: bindings-${{ matrix.target }}
           path: native
@@ -362,7 +362,7 @@ jobs:
         run: ls -R .
         shell: bash
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
         if: ${{ contains(matrix.target, 'armv7') }}
         with:
           platforms: all
@@ -403,18 +403,18 @@ jobs:
       - build
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - name: Setup node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
       - name: Install dependencies
         run: pnpm install
       - name: Download artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: bindings-wasm32-wasip1-threads
           path: native
@@ -438,11 +438,11 @@ jobs:
       - test-linux-binding
       # TODO(wasi): Re-add test-wasi when the WASI build/test path is enabled again.
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - name: Setup node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -451,7 +451,7 @@ jobs:
       - name: Build TypeScript
         run: pnpm run build:ts
       - name: Download all artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           path: artifacts
       - name: create npm dirs
