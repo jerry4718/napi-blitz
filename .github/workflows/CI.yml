@@ -109,6 +109,9 @@ jobs:
           - host: windows-2022
             target: aarch64-pc-windows-msvc
             build: pnpm run build:native --target aarch64-pc-windows-msvc && pnpm run build:ts
+          - host: ubuntu-22.04
+            target: x86_64-unknown-freebsd
+            build: pnpm run build:native --target x86_64-unknown-freebsd -x && pnpm run build:ts
           # TODO(wasi): Keep this target here. Do not delete it.
           # Re-enable once the WASI build/test path is fixed.
           # - host: ubuntu-22.04
@@ -142,12 +145,12 @@ jobs:
             target/
           key: ${{ matrix.settings.target }}-cargo-${{ matrix.settings.host }}
       - uses: mlugg/setup-zig@v2
-        if: ${{ contains(matrix.settings.target, 'musl') }}
+        if: ${{ contains(matrix.settings.target, 'musl') || contains(matrix.settings.target, 'freebsd') }}
         with:
           version: 0.15.2
       - name: Install cargo-zigbuild
         uses: taiki-e/install-action@v2
-        if: ${{ contains(matrix.settings.target, 'musl') }}
+        if: ${{ contains(matrix.settings.target, 'musl') || contains(matrix.settings.target, 'freebsd') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
@@ -195,55 +198,47 @@ jobs:
           name: bindings-${{ matrix.settings.target }}
           path: 'native/*.wasm'
           if-no-files-found: error
-  build-freebsd:
+  test-freebsd:
     runs-on: ubuntu-22.04
-    name: Build FreeBSD
+    name: Test FreeBSD binding
+    needs:
+      - build
     steps:
       - uses: actions/checkout@v7
-      - name: Build
-        id: build
-        uses: cross-platform-actions/action@v0.30.0
-        env:
-          DEBUG: napi:*
-          RUSTUP_IO_THREADS: 1
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: bindings-x86_64-unknown-freebsd
+          path: native
+      - name: Start VM
+        uses: cross-platform-actions/action@v1.8.0
         with:
           operating_system: freebsd
-          version: '14.3'
+          version: '15.1'
+          shell: bash
           memory: 8G
           cpu_count: 3
-          environment_variables: 'DEBUG RUSTUP_IO_THREADS'
-          shell: bash
-          run: |
-            sudo pkg install -y -f curl node libnghttp2 npm pkgconf fontconfig python3
-            export RUST_FONTCONFIG_DLOPEN=1
-            sudo npm install -g corepack
-            curl https://sh.rustup.rs -sSf --output rustup.sh
-            sh rustup.sh -y --profile minimal --default-toolchain beta
-            sudo corepack enable
-            source "$HOME/.cargo/env"
-            echo "~~~~ rustc --version ~~~~"
-            rustc --version
-            echo "~~~~ node -v ~~~~"
-            node -v
-            echo "~~~~ pnpm --version ~~~~"
-            pnpm --version
-            export PYTHON3="$(command -v python3)"
-            echo "PYTHON3=$PYTHON3"
-            pwd
-            ls -lah
-            whoami
-            env
-            freebsd-version
-            pnpm install
-            pnpm build
-            rm -rf node_modules
-            rm -rf target
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: bindings-freebsd
-          path: native/${{ env.APP_NAME }}.*.node
-          if-no-files-found: error
+      - name: Test
+        id: test
+        shell: cpa.sh {0} --environment-variables DEBUG
+        env:
+          DEBUG: napi:*
+        run: |
+          sudo pkg install -y -f node libnghttp2
+          echo "~~~~ node -v ~~~~"
+          node -v
+          pwd
+          ls -lah
+          whoami
+          freebsd-version
+          node - <<'JS'
+          const { createDocument } = require('./native/napi-blitz.freebsd-x64.node');
+          const doc = createDocument({ baseHtml: '<!DOCTYPE html><html><body><div id="hit">ok</div></body></html>' });
+          const el = doc.getElementById('hit');
+          if (!el) throw new Error('getElementById returned null');
+          if (el.textContent !== 'ok') throw new Error('unexpected textContent: ' + el.textContent);
+          console.log('DOM smoke OK:', el.tagName);
+          JS
   test-macOS-windows-binding:
     name: Test bindings on ${{ matrix.settings.target }} - node@${{ matrix.node }}
     needs:
@@ -433,7 +428,7 @@ jobs:
     runs-on: ubuntu-22.04
     needs:
       - lint
-      - build-freebsd
+      - test-freebsd
       - test-macOS-windows-binding
       - test-linux-binding
       # TODO(wasi): Re-add test-wasi when the WASI build/test path is enabled again.
