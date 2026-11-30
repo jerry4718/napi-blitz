@@ -49,11 +49,7 @@ impl Default for PointerEventLayer {
 impl PointerEventLayer {
     pub(crate) fn from_blitz(e: &BlitzPointerEvent) -> Self {
         Self {
-            pointer_id: match e.id {
-                blitz::traits::events::BlitzPointerId::Mouse => 1,
-                blitz::traits::events::BlitzPointerId::Pen => 2,
-                blitz::traits::events::BlitzPointerId::Finger(id) => id as i32,
-            },
+            pointer_id: e.id.as_i32(),
             width: 1.0,
             height: 1.0,
             pressure: e.details.pressure,

@@ -311,6 +311,8 @@ fn class_def(js_name: &str, fields: &[FieldMeta], comments: Vec<String>) -> Napi
             NapiStructField {
                 name: syn::Member::Named(field_ident.clone()),
                 js_name: fm.js_name.clone(),
+                symbol_for: None,
+                well_known_symbol: None,
                 ty: syn::parse_str(&fm.ty).expect("invalid field type"),
                 getter: fm.getter,
                 setter: fm.setter,

@@ -420,6 +420,8 @@ impl Member {
         NapiFn {
             name,
             js_name,
+            symbol_for: None,
+            well_known_symbol: None,
             module_exports: false,
             attrs: vec![],
             args,

@@ -263,18 +263,7 @@ impl ElementLayer {
             let selector_list = base
                 .try_parse_selector_list(&selector)
                 .map_err(|err| Error::from_reason(format!("query_selector: {err:?}")))?;
-            let Some(root_node) = base.get_node(self.node_id) else {
-                return Ok(None);
-            };
-            use blitz::dom::Node;
-            let mut result: Option<&Node> = None;
-            style::dom_apis::query_selector::<&Node, style::dom_apis::QueryFirst>(
-                root_node,
-                &selector_list,
-                &mut result,
-                style::dom_apis::MayUseInvalidation::Yes,
-            );
-            result.map(|node| node.id)
+            base.query_selector_in_raw(self.node_id, &selector_list)
         };
         result_id
             .map(|id| wrap_node_ref(&self.shared_doc, env, id))
@@ -292,18 +281,9 @@ impl ElementLayer {
             let selector_list = base
                 .try_parse_selector_list(&selector)
                 .map_err(|err| Error::from_reason(format!("query_selector_all: {err:?}")))?;
-            let Some(root_node) = base.get_node(self.node_id) else {
-                return Ok(Vec::new());
-            };
-            use blitz::dom::Node;
-            let mut results: style::dom_apis::QuerySelectorAllResult<&Node> = Default::default();
-            style::dom_apis::query_selector::<&Node, style::dom_apis::QueryAll>(
-                root_node,
-                &selector_list,
-                &mut results,
-                style::dom_apis::MayUseInvalidation::Yes,
-            );
-            results.iter().map(|node| node.id).collect()
+            base.query_selector_all_in_raw(self.node_id, &selector_list)
+                .into_iter()
+                .collect()
         };
         ids.into_iter()
             .map(|id| wrap_node_ref(&self.shared_doc, env, id))

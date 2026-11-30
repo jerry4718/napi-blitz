@@ -102,7 +102,7 @@ impl ApplicationHandler for AppHandler {
             state.windows.get(&window_id).map(|e| Rc::clone(&e.view))
         };
         if let Some(view_rc) = view_rc {
-            view_rc.borrow_mut().handle_winit_event(event);
+            view_rc.borrow_mut().handle_winit_event(event_loop, event);
         }
     }
 

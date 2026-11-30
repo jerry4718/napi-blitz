@@ -38,7 +38,7 @@ pub(crate) fn make_qual_name(local: &str, namespace: Option<&str>) -> QualName {
 /// declaration block through blitz's style-property helpers (the upstream
 /// mutator skips the invalidation pieces).
 pub(crate) fn mark_inline_style_mutated(state: &mut BaseDocument, node_id: NodeId) {
-    state.snapshot_node(node_id);
+    state.snapshot_node(node_id, &local_name!("style"));
     if let Some(node) = state.get_node_mut(node_id) {
         node.set_restyle_hint(RestyleHint::RESTYLE_STYLE_ATTRIBUTE);
     }

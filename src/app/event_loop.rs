@@ -5,7 +5,7 @@ use std::{
 };
 use winit::{
     cursor::{CustomCursor, CustomCursorSource},
-    error::RequestError,
+    error::{CreateWindowError, CustomCursorError},
     event_loop::{ActiveEventLoop, DeviceEvents, OwnedDisplayHandle},
     monitor::MonitorHandle,
     raw_window_handle::HasDisplayHandle,
@@ -45,7 +45,7 @@ impl ActiveEventLoop for EventLoopBox {
     fn create_window(
         &self,
         window_attributes: WindowAttributes,
-    ) -> Result<Box<dyn Window>, RequestError> {
+    ) -> Result<Box<dyn Window>, CreateWindowError> {
         let visible = window_attributes.visible;
 
         let with_invisible = window_attributes.with_visible(false);
@@ -60,7 +60,7 @@ impl ActiveEventLoop for EventLoopBox {
     fn create_custom_cursor(
         &self,
         custom_cursor: CustomCursorSource,
-    ) -> Result<CustomCursor, RequestError> {
+    ) -> Result<CustomCursor, CustomCursorError> {
         self.inner().create_custom_cursor(custom_cursor)
     }
 
