@@ -141,10 +141,22 @@ interface WheelEventMap {
 /** Events with no payload beyond the base `UIEvent`. */
 interface UIEventMap {
   scroll: UIEvent;
-  touchstart: UIEvent;
-  touchmove: UIEvent;
-  touchend: UIEvent;
-  touchcancel: UIEvent;
+}
+
+/** Touch events: `TouchEvent` (extends `UIEvent`). */
+interface TouchEventMap {
+  touchstart: TouchEvent;
+  touchmove: TouchEvent;
+  touchend: TouchEvent;
+  touchcancel: TouchEvent;
+}
+
+/** Drag events: `DragEvent` (extends `MouseEvent`). */
+interface DragEventMap {
+  dragenter: DragEvent;
+  dragover: DragEvent;
+  dragleave: DragEvent;
+  drop: DragEvent;
 }
 
 /** Full event map of an `Element` per the DOM `GlobalEventHandlers`/`PointerEvents` mixins. */
@@ -156,7 +168,9 @@ interface ElementEventMap
     CompositionEventMap,
     FocusEventMap,
     WheelEventMap,
-    UIEventMap {
+    UIEventMap,
+    TouchEventMap,
+    DragEventMap {
 }
 
 /** `Node` has no events of its own in the DOM standard. */
@@ -568,6 +582,25 @@ export declare class CustomEventClass extends Event {
 }
 
 /**
+ * Own block of the `DataTransfer` class: the drag data store shared by
+ * every event of one drag.
+ */
+export declare class DataTransferClass {
+  constructor()
+  /** The formats the drag carries (`text/plain`, `Files`, ...). */
+  get types(): Array<string>
+  /** Dragged files as filesystem paths; `File` objects are not exposed yet. */
+  get files(): Array<string>
+  get effectAllowed(): string
+  set effectAllowed(value: string)
+  get dropEffect(): string
+  set dropEffect(value: string)
+  getData(format: string): string | null
+  setData(format: string, data: string): void
+  clearData(format?: string | undefined | null): void
+}
+
+/**
  * Own block of the `Document` class. The blitz document node is always
  * the root node, so the members here work off `doc` alone (the parent
  * `NodeLayer` slot carries the `node_id`).
@@ -591,6 +624,12 @@ export declare class DocumentClass extends Node {
    * create one inside `<head>` when the document has none.
    */
   set title(title: string)
+}
+
+/** Own block of the `DragEvent` class. */
+export declare class DragEventClass extends MouseEvent {
+  constructor()
+  get dataTransfer(): DataTransfer
 }
 
 /**
@@ -1008,6 +1047,38 @@ export declare class TextClass extends CharacterData {
   constructor()
 }
 
+/** Own block of the `Touch` class: one contact point of a touch event. */
+export declare class TouchClass {
+  readonly identifier: number
+  readonly clientX: number
+  readonly clientY: number
+  readonly pageX: number
+  readonly pageY: number
+  readonly screenX: number
+  readonly screenY: number
+  readonly radiusX: number
+  readonly radiusY: number
+  readonly rotationAngle: number
+  readonly force: number
+  constructor()
+  get target(): EventTarget | null
+}
+
+/** Own block of the `TouchEvent` class. */
+export declare class TouchEventClass extends UIEvent {
+  readonly ctrlKey: boolean
+  readonly altKey: boolean
+  readonly shiftKey: boolean
+  readonly metaKey: boolean
+  constructor()
+  /** All currently active touch points on the surface. */
+  get touches(): Array<Touch>
+  /** Touch points whose target is the event target. */
+  get targetTouches(): Array<Touch>
+  /** Touch points that changed in this event. */
+  get changedTouches(): Array<Touch>
+}
+
 /** Own block of the `UiEvent` class. */
 export declare class UIEventClass extends Event {
   readonly detail: number
@@ -1135,9 +1206,17 @@ export type CustomEvent = InstanceType<typeof CustomEventClass>;
 
 export declare const CustomEvent: ClassType<typeof CustomEventClass>;
 
+export type DataTransfer = InstanceType<typeof DataTransferClass>;
+
+export declare const DataTransfer: ClassType<typeof DataTransferClass>;
+
 export type Document = InstanceType<typeof DocumentClass>;
 
 export declare const Document: ClassType<typeof DocumentClass>;
+
+export type DragEvent = InstanceType<typeof DragEventClass>;
+
+export declare const DragEvent: ClassType<typeof DragEventClass>;
 
 export type Element = InstanceType<typeof ElementClass>;
 
@@ -1218,6 +1297,14 @@ export declare const StyleHandler: ClassType<typeof StyleHandlerClass>;
 export type Text = InstanceType<typeof TextClass>;
 
 export declare const Text: ClassType<typeof TextClass>;
+
+export type Touch = InstanceType<typeof TouchClass>;
+
+export declare const Touch: ClassType<typeof TouchClass>;
+
+export type TouchEvent = InstanceType<typeof TouchEventClass>;
+
+export declare const TouchEvent: ClassType<typeof TouchEventClass>;
 
 export type UIEvent = InstanceType<typeof UIEventClass>;
 

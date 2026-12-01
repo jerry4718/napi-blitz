@@ -141,10 +141,22 @@ interface WheelEventMap {
 /** Events with no payload beyond the base `UIEvent`. */
 interface UIEventMap {
   scroll: UIEvent;
-  touchstart: UIEvent;
-  touchmove: UIEvent;
-  touchend: UIEvent;
-  touchcancel: UIEvent;
+}
+
+/** Touch events: `TouchEvent` (extends `UIEvent`). */
+interface TouchEventMap {
+  touchstart: TouchEvent;
+  touchmove: TouchEvent;
+  touchend: TouchEvent;
+  touchcancel: TouchEvent;
+}
+
+/** Drag events: `DragEvent` (extends `MouseEvent`). */
+interface DragEventMap {
+  dragenter: DragEvent;
+  dragover: DragEvent;
+  dragleave: DragEvent;
+  drop: DragEvent;
 }
 
 /** Full event map of an `Element` per the DOM `GlobalEventHandlers`/`PointerEvents` mixins. */
@@ -156,7 +168,9 @@ interface ElementEventMap
     CompositionEventMap,
     FocusEventMap,
     WheelEventMap,
-    UIEventMap {
+    UIEventMap,
+    TouchEventMap,
+    DragEventMap {
 }
 
 /** `Node` has no events of its own in the DOM standard. */

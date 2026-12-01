@@ -4,7 +4,7 @@ use crate::events::{
     base::{DispatchTarget, EventInit, EventTargetLayer},
     ui_event::UIEventLayer,
 };
-use blitz::traits::events::{BlitzPointerEvent, MouseEventButton};
+use blitz::traits::events::{BlitzDragEvent, BlitzPointerEvent, BlitzWheelEvent, MouseEventButton};
 use napi::{Env, Result, bindgen_prelude::FnArgs};
 use napi_helpers::inherits::{Constructed, LayerRef, Super, proc::layer};
 
@@ -53,6 +53,17 @@ impl Default for MouseEventLayer {
 }
 
 impl MouseEventLayer {
+    /// DOM `button` value for a blitz mouse button.
+    fn button_code(button: MouseEventButton) -> i16 {
+        match button {
+            MouseEventButton::Main => 0,
+            MouseEventButton::Auxiliary => 1,
+            MouseEventButton::Secondary => 2,
+            MouseEventButton::Fourth => 3,
+            MouseEventButton::Fifth => 4,
+        }
+    }
+
     pub(crate) fn from_blitz(e: &BlitzPointerEvent) -> Self {
         Self {
             screen_x: e.coords.screen_x as i32,
@@ -63,20 +74,31 @@ impl MouseEventLayer {
             shift_key: e.mods.shift(),
             alt_key: e.mods.alt(),
             meta_key: e.mods.meta(),
-            button: match e.button {
-                MouseEventButton::Main => 0,
-                MouseEventButton::Auxiliary => 1,
-                MouseEventButton::Secondary => 2,
-                MouseEventButton::Fourth => 3,
-                MouseEventButton::Fifth => 4,
-            },
+            button: Self::button_code(e.button),
+            buttons: e.buttons.bits() as u16,
+            related_target: DispatchTarget::None,
+        }
+    }
+
+    /// Static coords + modifiers from a drag event (Mouse fields of `Drag`).
+    pub(crate) fn from_blitz_drag(e: &BlitzDragEvent) -> Self {
+        Self {
+            screen_x: e.coords.screen_x as i32,
+            screen_y: e.coords.screen_y as i32,
+            client_x: e.coords.client_x as i32,
+            client_y: e.coords.client_y as i32,
+            ctrl_key: e.mods.ctrl(),
+            shift_key: e.mods.shift(),
+            alt_key: e.mods.alt(),
+            meta_key: e.mods.meta(),
+            button: Self::button_code(e.button),
             buttons: e.buttons.bits() as u16,
             related_target: DispatchTarget::None,
         }
     }
 
     /// Static coords + modifiers from a wheel event (Mouse fields of `Wheel`).
-    pub(crate) fn from_blitz_wheel(e: &blitz::traits::events::BlitzWheelEvent) -> Self {
+    pub(crate) fn from_blitz_wheel(e: &BlitzWheelEvent) -> Self {
         Self {
             screen_x: e.coords.screen_x as i32,
             screen_y: e.coords.screen_y as i32,
