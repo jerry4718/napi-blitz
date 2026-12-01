@@ -105,7 +105,7 @@ impl BlitzAppLayer {
     pub fn create(env: &Env) -> Result<LayerRef<BlitzAppLayer>> {
         let event_loop = create_default_event_loop();
         let (proxy, receiver) = BlitzShellProxy::new(event_loop.create_proxy());
-        let lifecycle = Rc::new(Lifecycle::new(Env::clone(env), proxy, receiver));
+        let lifecycle = Rc::new(Lifecycle::new(*env, proxy, receiver));
         let app = from_chain!(
             (BlitzAppLayer, env),
             EventTargetLayer::fresh(),
