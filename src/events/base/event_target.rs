@@ -21,9 +21,7 @@ use napi_helpers::{
     inherits::{Constructed, RootLayer, Super, proc::layer, with_own},
 };
 
-thread_local! {
-    static LISTENER_OPS: RefCell<Option<ListenerOps>> = const { RefCell::new(None) };
-}
+use crate::env_state::with_env_state;
 
 #[napi(object, object_to_js = false)]
 pub struct ListenerOps {
@@ -48,18 +46,21 @@ pub struct ListenerSpec {
 }
 
 #[napi]
-pub fn set_listener_ops(_env: &Env, ops: ListenerOps) -> Result<()> {
-    LISTENER_OPS.with(|cell| *cell.borrow_mut() = Some(ops));
-    Ok(())
+pub fn set_listener_ops(env: &Env, ops: ListenerOps) -> Result<()> {
+    with_env_state(env, |state| {
+        let previous = state.listener_ops.replace(ops);
+        drop(previous);
+        Ok(())
+    })
 }
 
 /// Run `f` with the JS-registered listener ops. Errors when the JS side has
 /// not registered them: without the registry there is no strong anchor for
 /// callbacks, so Rust-side weak holding alone would misbehave silently.
-fn with_listener_ops<R>(f: impl FnOnce(&ListenerOps) -> Result<R>) -> Result<R> {
-    LISTENER_OPS.with(|cell| {
-        let borrow = cell.borrow();
-        let ops = borrow
+fn with_listener_ops<R>(env: &Env, f: impl FnOnce(&ListenerOps) -> Result<R>) -> Result<R> {
+    with_env_state(env, |state| {
+        let ops = state
+            .listener_ops
             .as_ref()
             .ok_or_else(|| Error::from_reason("listener ops are not registered"))?;
         f(ops)
@@ -77,7 +78,7 @@ fn insert_js_listener(
     spec: ListenerSpec,
 ) -> Result<()> {
     let target_value = unsafe { LayerRef::from_napi_value(env.raw(), JsValue::raw(target))? };
-    with_listener_ops(|ops| {
+    with_listener_ops(env, |ops| {
         let insert = ops.insert_listener.borrow_back(env)?;
         insert.call(FnArgs::from((target_value, callback, spec)))
     })?;
@@ -92,7 +93,7 @@ fn delete_js_listener(
     spec: ListenerSpec,
 ) -> Result<()> {
     let target_value = unsafe { LayerRef::from_napi_value(env.raw(), JsValue::raw(target))? };
-    with_listener_ops(|ops| {
+    with_listener_ops(env, |ops| {
         let delete = ops.delete_listener.borrow_back(env)?;
         delete.call(FnArgs::from((target_value, callback, spec)))
     })?;

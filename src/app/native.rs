@@ -47,6 +47,8 @@ use napi_helpers::{
 };
 use winit::event_loop::pump_events::{EventLoopExtPumpEvents, PumpStatus};
 
+use crate::env_state::with_env_state;
+
 /// Result of one `pumpAppEvents` call.
 #[napi(object)]
 pub struct PumpResult {
@@ -58,12 +60,6 @@ pub struct PumpResult {
     pub code: Option<i32>,
 }
 
-thread_local! {
-    // The JS `pumpAppLoop(app, options)` function, registered once by the
-    // JS bundle and consumed for the process's whole lifetime.
-    static PUMP_APP_LOOP: RefCell<Option<Anything>> = const { RefCell::new(None) };
-}
-
 /// Register the JS-side `pumpAppLoop(app, options)` function that runs the
 /// async pump loop, so `BlitzApp.pumpLoop` can forward to it.
 #[napi]
@@ -72,8 +68,11 @@ pub fn set_pump_app_loop(env: &Env, pump_app_loop: Object) -> Result<()> {
     if !matches!(function, Anything::Function(_)) {
         return Err(Error::from_reason("setPumpAppLoop: expected a Function"));
     }
-    PUMP_APP_LOOP.with(|slot| *slot.borrow_mut() = Some(function));
-    Ok(())
+    with_env_state(env, |state| {
+        let previous = state.pump_app_loop.replace(function);
+        drop(previous);
+        Ok(())
+    })
 }
 
 /// Own block of the `BlitzApp` class.
@@ -231,9 +230,12 @@ impl BlitzAppLayer {
 impl BlitzAppLayer {
     /// Call the JS-registered `pumpAppLoop(app, options)`.
     fn call_pump_app_loop(env: &Env, app: &Object, options: Option<Object>) -> Result<Anything> {
-        let function = PUMP_APP_LOOP
-            .with(|slot| slot.borrow().clone())
-            .ok_or_else(|| Error::from_reason("pumpAppLoop is not registered"))?;
+        let function = with_env_state(env, |state| {
+            state
+                .pump_app_loop
+                .clone()
+                .ok_or_else(|| Error::from_reason("pumpAppLoop is not registered"))
+        })?;
         let Anything::Function(function) = function else {
             return Err(Error::from_reason("pumpAppLoop is not registered"));
         };
