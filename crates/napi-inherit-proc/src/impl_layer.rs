@@ -345,6 +345,8 @@ fn class_def(js_name: &str, fields: &[FieldMeta], comments: Vec<String>) -> Napi
             implement_async_iterator: false,
             is_tuple: false,
             use_custom_finalize: false,
+            disposable: false,
+            copy: false,
         }),
         has_lifetime: false,
         is_generator: false,

@@ -67,9 +67,9 @@ rfd = { workspace = true }
 log = { workspace = true }
 
 [workspace.dependencies]
-napi = { version = "3.16.3", features = ["napi6", "async"] }
-napi-derive = "3.7.2"
-napi-derive-backend = { version = "8.0.0", features = ["type-def"] }
+napi = { version = "~3.17.0", features = ["napi6", "async"] }
+napi-derive = "~3.8.0"
+napi-derive-backend = { version = "~9.0.0", features = ["type-def"] }
 napi-helpers = { path = "crates/napi-helpers" }
 napi-inherit-proc = { path = "crates/napi-inherit-proc" }
 
@@ -86,27 +86,27 @@ blitz-dom = { version = "=0.3.0-beta.6", default-features = false, features = ["
 # against `&Node`) line up with the crates we call directly. The stylo
 # crate's lib name is `style`, so we import it under that name to match
 # blitz's own usage.
-style = { version = "0.24.0", package = "stylo" }
-selectors = { version = "0.43.0", package = "selectors" }
+style = { version = "~0.25.0", package = "stylo" }
+selectors = { version = "~0.43.0", package = "selectors" }
 
-anyrender = { version = "0.15.0" }
-anyrender_skia = { version = "0.13.0" }
-anyrender_vello = { version = "0.16.0" }
-anyrender_vello_cpu = { version = "0.19.0" }
-anyrender_vello_gpu = { version = "0.12.1" }
+anyrender = { version = "~0.15.0" }
+anyrender_skia = { version = "~0.13.0" }
+anyrender_vello = { version = "~0.16.0" }
+anyrender_vello_cpu = { version = "~0.19.0" }
+anyrender_vello_gpu = { version = "~0.12.1" }
 
-parley = { version = "0.13.0", default-features = false, features = ["std"] }
+parley = { version = "~0.14.0", default-features = false, features = ["std"] }
 # Avoid pkg-config for cross-compiled Linux/FreeBSD builds. fontique's
 # fontconfig-dlopen feature enables yeslogic-fontconfig-sys/dlopen, so the
 # native library is loaded at runtime instead of discovered at build time.
-fontique = { version = "0.13.0", features = ["fontconfig-dlopen"] }
+fontique = { version = "~0.14.0", features = ["fontconfig-dlopen"] }
 
 # Force icu_provider to use the `log` framework instead of bare `eprintln!`
 # in debug builds, so ICU4X data errors can be filtered.
-icu_provider = { version = "2.2.0", features = ["logging"] }
+icu_provider = { version = "~2.4.0", features = ["logging"] }
 
-rfd = { version = "0.17.1" }
-log = "0.4"
+rfd = { version = "~0.18.0" }
+log = "~0.4"
 
 # Unify reqwest's TLS feature for Linux builds so openssl-sys builds
 # OpenSSL from source instead of trying to locate a target sysroot via pkg-config.
@@ -130,14 +130,14 @@ napi-build = "2.7.0"
 #stylo_dom = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo_dom" }
 #selectors = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "selectors" }
 
-blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
-blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
-blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
-blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
-blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
-blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
-blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
-stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "c3b584e2f976271684da45fe20cebcae58ae0da3" }
+blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
 #taffy = { git = "https://github.com/jerry4718/taffy.git", rev = "4ae4219b34e0ad22fd907cb1a7fa9a68c1ea1621" }
 
 #[patch.crates-io]

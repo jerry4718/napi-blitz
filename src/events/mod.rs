@@ -176,10 +176,11 @@ pub(crate) fn build_event<'env>(
                 },
             )
         }
-        // `scroll` is a plain event and `resize` a UIEvent, neither carries
-        // members of its own; the Apple keybinding notification is internal
-        // and has no DOM counterpart.
+        // `scroll`/`scrollend` are plain events and `resize` a UIEvent, none
+        // carries members of its own; the Apple keybinding notification is
+        // internal and has no DOM counterpart.
         DomEventData::Scroll(_)
+        | DomEventData::ScrollEnd(_)
         | DomEventData::Resize(_)
         | DomEventData::AppleStandardKeybinding(_) => {
             from_chain!((UIEventLayer, env), ..base_chain)
