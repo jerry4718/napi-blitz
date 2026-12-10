@@ -64,6 +64,9 @@ pub(crate) fn set_detached_attribute(
     if name.local == local_name!("id") {
         element.id = Some(Atom::from(value));
     }
+    if name.local == local_name!("class") {
+        element.classes = value.split_ascii_whitespace().map(Atom::from).collect();
+    }
     element.attrs.set(name, value);
     true
 }
@@ -84,6 +87,9 @@ pub(crate) fn remove_detached_attribute(
     };
     if name.local == local_name!("id") {
         element.id = None;
+    }
+    if name.local == local_name!("class") {
+        element.classes.clear();
     }
     element.attrs.remove(name);
     true
