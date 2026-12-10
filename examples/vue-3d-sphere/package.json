@@ -12,6 +12,7 @@
   "license": "ISC",
   "packageManager": "pnpm@10.28.2",
   "dependencies": {
+    "@examples/vue-renderer": "workspace:*",
     "@ylcc/napi-blitz": "workspace:*",
     "vue": "^3.5.27"
   },

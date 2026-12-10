@@ -24,7 +24,7 @@ import {
 } from '@ylcc/napi-blitz'
 
 import { App } from './App.tsx'
-import { createRendererFor } from './renderer.ts'
+import { createRendererFor } from '@examples/vue-renderer'
 import {
     BlitzAppKey,
     BlitzDocumentKey,
@@ -78,7 +78,7 @@ export async function bootstrap() {
     mountEl.setAttribute('id', 'app')
     body.appendChild(mountEl)
 
-    const createApp = createRendererFor(mainDocument)
+    const { createApp } = createRendererFor(mainDocument)
     const vueApp = createApp(App)
     vueApp.provide(BlitzAppKey, app)
     vueApp.provide(BlitzWindowKey, main)

@@ -1,41 +1,24 @@
-// Per-document Vue 3 custom renderer factory.
+// Vue 3 custom renderer targeting napi-blitz's standard DOM API.
 //
-// `vue-jsx-dom` keeps a single module-level `nodeGlobalDoc` cell so its
-// renderer closures can reach the live HTMLDocument. That works for one
-// window but breaks the moment we have two: every `createElement`
-// would race on which document it targets.
-//
-// Here we instead build one renderer *per* document. `createApp(...)`
-// closes over the document handed in, and the resulting Vue app
-// always allocates DOM nodes on the right document.
+// One renderer per document: every operation closes over the document
+// handed in, so several windows can mount Vue trees at the same time
+// without racing on a module-level "current document" cell.
 
 import {
     ComponentInternalInstance,
     createRenderer,
     ElementNamespace,
+    Renderer,
     VNodeProps,
 } from 'vue'
 import { Element, HTMLDocument, HTMLElement, Node } from '@ylcc/napi-blitz'
 
 /**
- * The renderer's host types. `HostNode` is `Node` (which is what the
- * `insert` / `nextSibling` / `parentNode` operations work with), and
- * `HostElement` is `Element` — Vue uses `HostElement` for things like
- * `createElement` results and the mount container.
- *
- * `HTMLElement` is what we actually create; it `extends Element` so
- * the assignment is sound.
+ * Build a Vue renderer bound to `document`. The renderer mounts Vue
+ * trees into nodes belonging to that document.
  */
-export type AppCreator = ReturnType<
-    typeof createRenderer<Node, Element>
->['createApp']
-
-/**
- * Build a Vue renderer bound to `document`. The returned `createApp`
- * function mounts a Vue tree into nodes belonging to that document.
- */
-export function createRendererFor(document: HTMLDocument): AppCreator {
-    const { createApp } = createRenderer<Node, Element>({
+export function createRendererFor(document: HTMLDocument): Renderer<Element> {
+    return createRenderer<Node, Element>({
         cloneNode(node: Node): Node {
             return node.cloneNode(true)
         },
@@ -84,6 +67,9 @@ export function createRendererFor(document: HTMLDocument): AppCreator {
         ): void {
             if (prevValue === nextValue) return
 
+            // Vue may hand a text/comment node to `patchProp`.
+            if (typeof (el as any).setAttribute !== 'function') return
+
             if (key === 'style') {
                 const htmlEl = el as unknown as HTMLElement
                 const prev = (prevValue ?? {}) as Record<string, string>
@@ -102,7 +88,7 @@ export function createRendererFor(document: HTMLDocument): AppCreator {
                 return
             }
 
-            // Vue passes event listeners as `onClick`, `onMousemove`, etc.
+            // Vue passes listeners as `onClick`, `onMousemove`, ...
             if (/^on[A-Z]/.test(key)) {
                 const event = key.replace(/^on/, '').toLowerCase()
                 if (prevValue) el.removeEventListener(event, prevValue)
@@ -110,7 +96,6 @@ export function createRendererFor(document: HTMLDocument): AppCreator {
                 return
             }
 
-            // String/boolean attributes via the standard setAttribute path.
             if (typeof nextValue === 'string' || typeof nextValue === 'boolean') {
                 el.setAttribute(key, String(nextValue))
                 return
@@ -143,6 +128,4 @@ export function createRendererFor(document: HTMLDocument): AppCreator {
             node.textContent = text
         },
     })
-
-    return createApp
 }

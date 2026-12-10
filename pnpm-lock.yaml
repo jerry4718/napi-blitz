@@ -119,6 +119,9 @@ importers:
 
   examples/vue-3d-sphere:
     dependencies:
+      '@examples/vue-renderer':
+        specifier: workspace:*
+        version: link:../vue-renderer
       '@ylcc/napi-blitz':
         specifier: workspace:*
         version: link:../..
@@ -138,6 +141,9 @@ importers:
 
   examples/vue-date-picker:
     dependencies:
+      '@examples/vue-renderer':
+        specifier: workspace:*
+        version: link:../vue-renderer
       '@ylcc/napi-blitz':
         specifier: workspace:*
         version: link:../..
@@ -157,6 +163,9 @@ importers:
 
   examples/vue-jsx-dom:
     dependencies:
+      '@examples/vue-renderer':
+        specifier: workspace:*
+        version: link:../vue-renderer
       '@ylcc/napi-blitz':
         specifier: workspace:*
         version: link:../..
@@ -179,6 +188,9 @@ importers:
 
   examples/vue-jsx-multi-window:
     dependencies:
+      '@examples/vue-renderer':
+        specifier: workspace:*
+        version: link:../vue-renderer
       '@ylcc/napi-blitz':
         specifier: workspace:*
         version: link:../..

@@ -6,7 +6,7 @@
 import { defineComponent, inject, ref } from 'vue'
 import type { BlitzApp, Window } from '@ylcc/napi-blitz'
 import { BlitzAppKey, BlitzDocumentKey, BlitzWindowKey } from './keys.ts'
-import { createRendererFor } from './renderer.ts'
+import { createRendererFor } from '@examples/vue-renderer'
 import { randomColor } from './color.ts'
 
 /** Boilerplate HTML that every child window starts from. */
@@ -36,7 +36,7 @@ export function mountChild(app: BlitzApp, window: Window, id: number): void {
     mountEl.setAttribute('id', 'app')
     body.appendChild(mountEl)
 
-    const createApp = createRendererFor(document)
+    const { createApp } = createRendererFor(document)
     const vueApp = createApp(ChildApp, { id })
 
     // Inject the host context so deeply-nested children can reach it.
