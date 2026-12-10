@@ -19,10 +19,10 @@ minimumReleaseAgeExclude:
   - tsdown@0.23.2
 
 catalog:
-  "@napi-rs/cli": ^3.10.9
-  "@oxc-node/core": ^0.1.0
+  "@napi-rs/cli": ^3.11.1
+  "@oxc-node/core": ^1.0.4
   "@types/node": ^22.20.1
   "ava": ^8.0.1
   "cross-env": ^10.1.0
-  "tsdown": ^0.23.2
+  "tsdown": ^0.23.9
   "typescript": ^6.0.3
