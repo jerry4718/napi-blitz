@@ -45,7 +45,7 @@ use napi_helpers::{
     anything::Anything,
     inherits::{Constructed, LayerRef, Super, from_chain, proc::layer, with_own},
 };
-use winit::event_loop::pump_events::{EventLoopExtPumpEvents, PumpStatus};
+use winit::event_loop::pump_events::PumpStatus;
 
 use crate::env_state::with_env_state;
 
@@ -190,7 +190,7 @@ impl BlitzAppLayer {
 
     /// Pump pending winit events for at most `millis` milliseconds.
     #[layer]
-    pub fn pump_app_events(&self, millis: f64) -> PumpResult {
+    pub fn pump_app_events(&self, millis: f64) -> Result<PumpResult> {
         self.pump_app_events_inner(millis)
     }
 
@@ -273,7 +273,7 @@ impl BlitzAppLayer {
     /// Pump pending winit events for at most `millis` milliseconds. JS should
     /// call this in a loop (typically once per animation frame) to drive the
     /// renderer and event handling.
-    fn pump_app_events_inner(&self, millis: f64) -> PumpResult {
+    fn pump_app_events_inner(&self, millis: f64) -> Result<PumpResult> {
         // Give host-driven DOM mutations from the previous JS turn a chance to
         // flow through Blitz's normal `View::poll -> Document::poll ->
         // request_redraw` path before winit waits for more events.
@@ -289,11 +289,11 @@ impl BlitzAppLayer {
         self.lifecycle.drain_closing_windows();
 
         if self.lifecycle.should_synthetic_exit() {
-            return PumpResult {
+            return Ok(PumpResult {
                 r#continue: false,
                 exit: true,
                 code: Some(0),
-            };
+            });
         }
 
         let timeout = Some(Duration::from_millis(millis.max(0.0).round() as u64));
@@ -304,11 +304,13 @@ impl BlitzAppLayer {
         let status = self
             .event_loop
             .borrow_mut()
+            .pump_events_ext()
+            .ok_or_else(|| Error::from_reason("event loop does not support pumping events"))?
             .pump_app_events(timeout, &mut handler);
         self.lifecycle.drain_closing_windows();
         self.poll_live_views();
 
-        match status {
+        Ok(match status {
             PumpStatus::Continue => PumpResult {
                 r#continue: true,
                 exit: false,
@@ -319,6 +321,6 @@ impl BlitzAppLayer {
                 exit: true,
                 code: Some(code),
             },
-        }
+        })
     }
 }

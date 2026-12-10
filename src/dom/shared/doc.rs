@@ -419,7 +419,7 @@ pub(crate) fn build_shared_document(
         let mut mutator = base.mutate();
         DocumentHtmlParser::parse_into_mutator(&mut mutator, html);
     }
-    base.resolve(0.0);
+    base.resolve_at_time_origin();
 
     let shared_doc = Rc::new(SharedDocument::new(base));
     shared_doc.set_env(*env);

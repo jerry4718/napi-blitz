@@ -57,7 +57,8 @@ pub(crate) fn build_event<'env>(
         | DomEventData::PointerLeave(e)
         | DomEventData::Click(e)
         | DomEventData::ContextMenu(e)
-        | DomEventData::DoubleClick(e) => {
+        | DomEventData::DoubleClick(e)
+        | DomEventData::AuxClick(e) => {
             from_chain!(
                 (PointerEventLayer, env),
                 ..base_chain,

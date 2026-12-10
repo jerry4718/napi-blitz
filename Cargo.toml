@@ -73,14 +73,14 @@ napi-derive-backend = { version = "~9.0.0", features = ["type-def"] }
 napi-helpers = { path = "crates/napi-helpers" }
 napi-inherit-proc = { path = "crates/napi-inherit-proc" }
 
-winit = "=0.31.0-beta.4"
+winit = "=0.31.0-beta.5"
 
-blitz = { version = "=0.3.0-beta.6", default-features = false, features = ["net"] }
+blitz = { version = "=0.3.0-beta.7", default-features = false, features = ["net"] }
 # Depend on blitz-dom directly with `system_fonts` enabled. Cargo unifies
 # features across all dependents, so the `blitz` crate's internal
 # `blitz-dom` dependency picks up `system_fonts` too. Without this,
 # fontique does not register system fonts and text renders as empty boxes.
-blitz-dom = { version = "=0.3.0-beta.6", default-features = false, features = ["system-fonts"] }
+blitz-dom = { version = "=0.3.0-beta.7", default-features = false, features = ["system-fonts"] }
 # Stylo / selectors, pinned to the same versions blitz uses so the
 # trait impls in blitz-dom's private `stylo` module (which are written
 # against `&Node`) line up with the crates we call directly. The stylo
@@ -89,11 +89,11 @@ blitz-dom = { version = "=0.3.0-beta.6", default-features = false, features = ["
 style = { version = "~0.25.0", package = "stylo" }
 selectors = { version = "~0.43.0", package = "selectors" }
 
-anyrender = { version = "~0.15.0" }
-anyrender_skia = { version = "~0.13.0" }
-anyrender_vello = { version = "~0.16.0" }
-anyrender_vello_cpu = { version = "~0.19.0" }
-anyrender_vello_gpu = { version = "~0.12.1" }
+anyrender = { version = "~0.16.0" }
+anyrender_skia = { version = "~0.14.0" }
+anyrender_vello = { version = "~0.17.0" }
+anyrender_vello_cpu = { version = "~0.20.0" }
+anyrender_vello_gpu = { version = "~0.13.0" }
 
 parley = { version = "~0.14.0", default-features = false, features = ["std"] }
 # Avoid pkg-config for cross-compiled Linux/FreeBSD builds. fontique's
@@ -130,14 +130,14 @@ napi-build = "2.7.0"
 #stylo_dom = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo_dom" }
 #selectors = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "selectors" }
 
-blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
-blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
-blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
-blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
-blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
-blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
-blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
-stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "6aa1f6b7a803eaae564507c1c172661e395143c8" }
+blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
+blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
+blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
+blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
+blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
+blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
+stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
 #taffy = { git = "https://github.com/jerry4718/taffy.git", rev = "4ae4219b34e0ad22fd907cb1a7fa9a68c1ea1621" }
 
 #[patch.crates-io]
