@@ -27,8 +27,10 @@ use blitz::{
     traits::events::{DomEvent, EventState},
 };
 use napi::{Env, Result, bindgen_prelude::Object};
-use napi_helpers::inherits::{LayerRef, with_own, with_own_mut};
-use napi_helpers::native_log;
+use napi_helpers::{
+    inherits::{LayerRef, with_own, with_own_mut},
+    native_log,
+};
 
 const CAPTURING_PHASE: u32 = 1;
 const AT_TARGET: u32 = 2;
@@ -113,6 +115,7 @@ impl JsEventHandler {
             &event.data,
             event.bubbles,
             event.cancelable,
+            Some(shared_doc),
         )?;
 
         // 2. Normalize target (skip AnonymousBlock).

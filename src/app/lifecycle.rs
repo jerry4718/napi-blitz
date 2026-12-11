@@ -61,7 +61,7 @@ use crate::{
     dom::shared::doc::SharedDocument,
     events::base::EventTargetLayer,
     helpers::{dispatch_app_event, dispatch_window_event},
-    renderer::CurrentRenderer,
+    renderer::{CurrentRenderer, create_renderer},
     window::{
         WindowLayer, WindowState, make_window_document, options::WindowOptions, raf::RafQueue,
         util::build_window_attributes,
@@ -192,7 +192,7 @@ impl Lifecycle {
         }
         let window_doc = make_window_document(shared_doc);
         let attributes = build_window_attributes(options)?;
-        let config = WindowConfig::with_attributes(window_doc, CurrentRenderer::new(), attributes);
+        let config = WindowConfig::with_attributes(window_doc, create_renderer(), attributes);
 
         let win_state = WindowState {
             window: None,

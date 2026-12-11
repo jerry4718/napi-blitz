@@ -5,7 +5,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use blitz::dom::{NodeId, local_name};
-use napi::{Env, Error, Result};
+use napi::{Env, Error, Result, bindgen_prelude::Either};
 use napi_helpers::{
     anything::Anything,
     inherits::{Constructed, LayerRef, Super, from_chain, proc::layer},
@@ -24,6 +24,10 @@ use crate::dom::{
         ops::{
             AttrInit, make_qual_name, mark_inline_style_mutated, remove_detached_attribute,
             set_detached_attribute,
+        },
+        scroll::{
+            ScrollBehavior, ScrollIntoViewOptions, ScrollLogicalPosition, ScrollToOptions,
+            resolve_scroll_args,
         },
         wrap_node_ref,
     },
@@ -384,6 +388,74 @@ impl ElementLayer {
             .unwrap_or(0.0)
     }
 
+    /// `element.scroll(options)` / `element.scroll(x, y)` — alias of
+    /// `scrollTo`.
+    #[layer]
+    fn scroll(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        self.apply_scroll_to(first, second)
+    }
+
+    #[layer]
+    fn scroll_to(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        self.apply_scroll_to(first, second)
+    }
+
+    /// `element.scrollBy(options)` / `element.scrollBy(x, y)` — offsets are
+    /// relative to the current scroll position.
+    #[layer]
+    fn scroll_by(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        let (x, y, behavior) = resolve_scroll_args(first, second, 0.0, 0.0)?;
+        let mut base = self.shared_doc.base_mut();
+        base.scroll_by(self.node_id, x, y, behavior);
+        drop(base);
+        self.shared_doc.mark_host_dirty();
+        Ok(())
+    }
+
+    /// `element.scrollIntoView(arg)` — `arg` is a `ScrollIntoViewOptions`
+    /// object or the legacy `alignToTop` boolean.
+    #[layer]
+    fn scroll_into_view(&mut self, arg: Option<Either<ScrollIntoViewOptions, bool>>) -> Result<()> {
+        let (behavior, block, inline) = match arg {
+            None => (
+                ScrollBehavior::Auto,
+                ScrollLogicalPosition::Start,
+                ScrollLogicalPosition::Nearest,
+            ),
+            Some(Either::A(options)) => (
+                options.behavior.unwrap_or(ScrollBehavior::Auto),
+                options.block.unwrap_or(ScrollLogicalPosition::Start),
+                options.inline.unwrap_or(ScrollLogicalPosition::Nearest),
+            ),
+            Some(Either::B(align_to_top)) => (
+                ScrollBehavior::Auto,
+                if align_to_top {
+                    ScrollLogicalPosition::Start
+                } else {
+                    ScrollLogicalPosition::End
+                },
+                ScrollLogicalPosition::Nearest,
+            ),
+        };
+        let mut base = self.shared_doc.base_mut();
+        base.scroll_into_view(self.node_id, behavior.into(), block.into(), inline.into());
+        drop(base);
+        self.shared_doc.mark_host_dirty();
+        Ok(())
+    }
+
     #[layer]
     fn focus(&mut self) -> bool {
         let mut base = self.shared_doc.base_mut();
@@ -574,5 +646,27 @@ impl ElementLayer {
         let mut buf = String::new();
         let _ = block.to_css(&mut buf);
         buf
+    }
+
+    fn apply_scroll_to(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        let (current_left, current_top) = {
+            let base = self.shared_doc.base();
+            base.get_node(self.node_id)
+                .map(|node| {
+                    let offset = node.scroll_offset();
+                    (offset.x, offset.y)
+                })
+                .unwrap_or((0.0, 0.0))
+        };
+        let (x, y, behavior) = resolve_scroll_args(first, second, current_left, current_top)?;
+        let mut base = self.shared_doc.base_mut();
+        base.scroll_to(self.node_id, x, y, behavior);
+        drop(base);
+        self.shared_doc.mark_host_dirty();
+        Ok(())
     }
 }

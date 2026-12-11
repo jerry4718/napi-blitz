@@ -130,17 +130,6 @@ napi-build = "2.7.0"
 #stylo_dom = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "stylo_dom" }
 #selectors = { git = "https://github.com/DioxusLabs/stylo", rev = "d6502e0002e9c40c43a0a4776f9e7eb93be360e3", package = "selectors" }
 
-blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24bb2246fa9fe6066e436f1f4c821bcbc9a" }
-#taffy = { git = "https://github.com/jerry4718/taffy.git", rev = "4ae4219b34e0ad22fd907cb1a7fa9a68c1ea1621" }
-
-#[patch.crates-io]
 #blitz = { path = "external/blitz/packages/blitz" }
 #blitz-dom = { path = "external/blitz/packages/blitz-dom" }
 #blitz-traits = { path = "external/blitz/packages/blitz-traits" }
@@ -149,4 +138,16 @@ stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "631cf24b
 #blitz-paint = { path = "external/blitz/packages/blitz-paint" }
 #blitz-shell = { path = "external/blitz/packages/blitz-shell" }
 #stylo_taffy = { path = "external/blitz/packages/stylo_taffy" }
+
+blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+
 #taffy = { path = "external/taffy" }
+
+#taffy = { git = "https://github.com/jerry4718/taffy.git", rev = "4ae4219b34e0ad22fd907cb1a7fa9a68c1ea1621" }

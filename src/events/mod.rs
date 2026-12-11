@@ -8,16 +8,20 @@ pub mod base;
 // layer's struct must be expanded before the child's impl (the layer
 // registry is build-order dependent). List parents before their children.
 mod ui_event;
+mod animation_event;
 mod composition_event;
 mod focus_event;
 mod input_event;
 mod keyboard_event;
 mod mouse_event;
 mod pointer_event;
+mod submit_event;
 mod touch_event;
 mod drag_event;
+mod transition_event;
 mod wheel_event;
 
+pub(crate) use animation_event::AnimationEventLayer;
 pub(crate) use composition_event::CompositionEventLayer;
 pub(crate) use drag_event::{DataTransferLayer, DragEventLayer};
 pub(crate) use focus_event::FocusEventLayer;
@@ -25,14 +29,20 @@ pub(crate) use input_event::InputEventLayer;
 pub(crate) use keyboard_event::KeyboardEventLayer;
 pub(crate) use mouse_event::MouseEventLayer;
 pub(crate) use pointer_event::PointerEventLayer;
+pub(crate) use submit_event::SubmitEventLayer;
 pub(crate) use touch_event::{TouchEventLayer, TouchLayer};
+pub(crate) use transition_event::TransitionEventLayer;
 pub(crate) use ui_event::UIEventLayer;
 pub(crate) use wheel_event::WheelEventLayer;
 
+use std::rc::Rc;
+
+use crate::dom::layers::HTMLElementLayer;
+use crate::dom::shared::{SharedDocument, wrap_node};
 use crate::events::base::{DispatchTarget, EventLayer};
 use blitz::traits::events::{BlitzImeEvent, DomEventData};
 use napi::{Env, Result, bindgen_prelude::Object};
-use napi_helpers::inherits::{from_chain, layer_chain};
+use napi_helpers::inherits::{LayerRef, from_chain};
 
 /// Build the most specific `Event` layer chain for a blitz payload and
 /// materialize the JS instance from Rust data (no `new Event(...)` path).
@@ -42,10 +52,9 @@ pub(crate) fn build_event<'env>(
     data: &DomEventData,
     bubbles: bool,
     cancelable: bool,
+    shared_doc: Option<&Rc<SharedDocument>>,
 ) -> Result<Object<'env>> {
     let event = EventLayer::with_init(event_type, bubbles, cancelable, false);
-
-    let base_chain = layer_chain!(event, UIEventLayer::default());
 
     match data {
         DomEventData::PointerMove(e)
@@ -61,7 +70,8 @@ pub(crate) fn build_event<'env>(
         | DomEventData::AuxClick(e) => {
             from_chain!(
                 (PointerEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 MouseEventLayer::from_blitz(e),
                 PointerEventLayer::from_blitz(e),
             )
@@ -75,14 +85,16 @@ pub(crate) fn build_event<'env>(
         | DomEventData::MouseLeave(e) => {
             from_chain!(
                 (MouseEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 MouseEventLayer::from_blitz(e),
             )
         }
         DomEventData::Wheel(e) => {
             from_chain!(
                 (WheelEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 MouseEventLayer::from_blitz_wheel(e),
                 WheelEventLayer::from_blitz(e),
             )
@@ -90,14 +102,16 @@ pub(crate) fn build_event<'env>(
         DomEventData::KeyDown(e) | DomEventData::KeyUp(e) | DomEventData::KeyPress(e) => {
             from_chain!(
                 (KeyboardEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 KeyboardEventLayer::from_blitz(e),
             )
         }
         DomEventData::Input(e) => {
             from_chain!(
                 (InputEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 InputEventLayer {
                     data: e.value.clone()
                 },
@@ -111,7 +125,8 @@ pub(crate) fn build_event<'env>(
             };
             from_chain!(
                 (CompositionEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 CompositionEventLayer { data },
             )
         }
@@ -121,7 +136,8 @@ pub(crate) fn build_event<'env>(
         | DomEventData::FocusOut(_) => {
             from_chain!(
                 (FocusEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 FocusEventLayer {
                     related_target: DispatchTarget::None,
                 },
@@ -132,7 +148,8 @@ pub(crate) fn build_event<'env>(
         | DomEventData::LostPointerCapture(e) => {
             from_chain!(
                 (PointerEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 MouseEventLayer::from_blitz(e),
                 PointerEventLayer::from_blitz(e),
             )
@@ -144,7 +161,8 @@ pub(crate) fn build_event<'env>(
             let data_transfer = DataTransferLayer::from_arc(env, &e.data_transfer)?;
             from_chain!(
                 (DragEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 MouseEventLayer::from_blitz_drag(e),
                 DragEventLayer { data_transfer },
             )
@@ -165,7 +183,8 @@ pub(crate) fn build_event<'env>(
             let changed_touches = vec![TouchLayer::from_blitz(env, e)?];
             from_chain!(
                 (TouchEventLayer, env),
-                ..base_chain,
+                event,
+                UIEventLayer::default(),
                 TouchEventLayer {
                     touches: touches.clone(),
                     target_touches: touches,
@@ -177,6 +196,55 @@ pub(crate) fn build_event<'env>(
                 },
             )
         }
+        DomEventData::Change(_) => from_chain!((EventLayer, env), event),
+        DomEventData::AnimationStart(e)
+        | DomEventData::AnimationIteration(e)
+        | DomEventData::AnimationEnd(e)
+        | DomEventData::AnimationCancel(e) => {
+            let animation_name = e.animation_name.clone();
+            let elapsed_time = f64::from(e.elapsed_time);
+            let pseudo_element = e.pseudo_element.clone();
+            from_chain!(
+                (AnimationEventLayer, env),
+                event,
+                AnimationEventLayer {
+                    animation_name,
+                    elapsed_time,
+                    pseudo_element,
+                },
+            )
+        }
+        DomEventData::TransitionRun(e)
+        | DomEventData::TransitionStart(e)
+        | DomEventData::TransitionEnd(e)
+        | DomEventData::TransitionCancel(e) => {
+            let property_name = e.property_name.clone();
+            let elapsed_time = f64::from(e.elapsed_time);
+            let pseudo_element = e.pseudo_element.clone();
+            from_chain!(
+                (TransitionEventLayer, env),
+                event,
+                TransitionEventLayer {
+                    property_name,
+                    elapsed_time,
+                    pseudo_element,
+                },
+            )
+        }
+        DomEventData::Submit(e) => {
+            let submitter = match (e.submitter, shared_doc) {
+                (Some(node_id), Some(doc)) => {
+                    let node = wrap_node(doc, env, node_id)?;
+                    Some(LayerRef::<HTMLElementLayer>::new(env, &node)?)
+                }
+                _ => None,
+            };
+            from_chain!(
+                (SubmitEventLayer, env),
+                event,
+                SubmitEventLayer { submitter },
+            )
+        }
         // `scroll`/`scrollend` are plain events and `resize` a UIEvent, none
         // carries members of its own; the Apple keybinding notification is
         // internal and has no DOM counterpart.
@@ -184,7 +252,7 @@ pub(crate) fn build_event<'env>(
         | DomEventData::ScrollEnd(_)
         | DomEventData::Resize(_)
         | DomEventData::AppleStandardKeybinding(_) => {
-            from_chain!((UIEventLayer, env), ..base_chain)
+            from_chain!((UIEventLayer, env), event, UIEventLayer::default())
         }
     }
 }

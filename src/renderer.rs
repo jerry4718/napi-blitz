@@ -20,3 +20,20 @@ pub use anyrender_skia::SkiaWindowRenderer as CurrentRenderer;
 
 #[cfg(any(feature = "skia-pixels", feature = "skia-softbuffer"))]
 pub use anyrender_skia::raster::SkiaRasterWindowRenderer as CurrentRenderer;
+
+/// Build a renderer for a window.
+///
+/// The vello GPU backend rasterizes glyphs into an atlas that is keyed by font
+/// and size; with `glyph_caching` off every glyph of every frame is rasterized
+/// again during scene encoding, which dominates a repaint on text-heavy pages.
+#[cfg(feature = "vello-gpu")]
+pub fn create_renderer() -> CurrentRenderer {
+    let mut options = anyrender_vello_gpu::VelloGpuRendererOptions::default();
+    options.glyph_caching = true;
+    CurrentRenderer::with_options(options)
+}
+
+#[cfg(not(feature = "vello-gpu"))]
+pub fn create_renderer() -> CurrentRenderer {
+    CurrentRenderer::new()
+}

@@ -25,16 +25,21 @@ use crate::{
     dom::{
         WindowDocument,
         layers::html_document::HTMLDocumentLayer,
-        shared::doc::{SharedDocument, build_shared_document},
-        shared::wrap_node,
+        shared::{
+            doc::{SharedDocument, build_shared_document},
+            scroll::{ScrollToOptions, resolve_scroll_args},
+            wrap_node,
+        },
     },
     events::base::EventTargetLayer,
     window::util::{parse_dimension, parse_window_buttons},
 };
-use blitz::dom::UserAgentStylesheet;
+use blitz::dom::{NodeId, UserAgentStylesheet};
 use napi::{
     Env, Error, Result,
-    bindgen_prelude::{BigInt, FnArgs, Function, Object, PromiseRaw, Uint8Array, Undefined},
+    bindgen_prelude::{
+        BigInt, Either, FnArgs, Function, Object, PromiseRaw, Uint8Array, Undefined,
+    },
 };
 use napi_helpers::{
     anything::Anything,
@@ -81,6 +86,33 @@ impl WindowLayer {
             return Err(Error::from_reason("window is closed"));
         }
         Ok(Ref::map(state, |i| i.window.as_deref().unwrap()))
+    }
+
+    /// The document's root element: the node whose scroll offset the viewport
+    /// mirrors.
+    fn root_element_id(&self) -> Option<NodeId> {
+        self.shared_doc.base().try_root_element().map(|el| el.id)
+    }
+
+    fn apply_scroll_to(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        let (current_left, current_top) = {
+            let base = self.shared_doc.base();
+            let offset = base.viewport_scroll();
+            (offset.x, offset.y)
+        };
+        let (x, y, behavior) = resolve_scroll_args(first, second, current_left, current_top)?;
+        let Some(root_id) = self.root_element_id() else {
+            return Ok(());
+        };
+        let mut base = self.shared_doc.base_mut();
+        base.scroll_to(root_id, x, y, behavior);
+        drop(base);
+        self.shared_doc.mark_host_dirty();
+        Ok(())
     }
 }
 
@@ -383,6 +415,59 @@ impl WindowLayer {
             .get(&self.window_id)
             .ok_or_else(|| Error::from_reason("window not found"))?;
         Ok(entry.view.borrow().doc.inner().viewport().zoom())
+    }
+
+    /// Horizontal scroll offset of the window's viewport.
+    #[layer(getter)]
+    pub fn scroll_x(&self) -> f64 {
+        let base = self.shared_doc.base();
+        base.viewport_scroll().x
+    }
+
+    /// Vertical scroll offset of the window's viewport.
+    #[layer(getter)]
+    pub fn scroll_y(&self) -> f64 {
+        let base = self.shared_doc.base();
+        base.viewport_scroll().y
+    }
+
+    /// `window.scroll(options)` / `window.scroll(x, y)` — alias of
+    /// `scrollTo`.
+    #[layer]
+    pub fn scroll(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        self.apply_scroll_to(first, second)
+    }
+
+    #[layer]
+    pub fn scroll_to(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        self.apply_scroll_to(first, second)
+    }
+
+    /// `window.scrollBy(options)` / `window.scrollBy(x, y)` — offsets are
+    /// relative to the current viewport position.
+    #[layer]
+    pub fn scroll_by(
+        &mut self,
+        first: Option<Either<ScrollToOptions, f64>>,
+        second: Option<f64>,
+    ) -> Result<()> {
+        let (x, y, behavior) = resolve_scroll_args(first, second, 0.0, 0.0)?;
+        let Some(root_id) = self.root_element_id() else {
+            return Ok(());
+        };
+        let mut base = self.shared_doc.base_mut();
+        base.scroll_by(root_id, x, y, behavior);
+        drop(base);
+        self.shared_doc.mark_host_dirty();
+        Ok(())
     }
 
     /// Queue this window for closure and return a promise that resolves
