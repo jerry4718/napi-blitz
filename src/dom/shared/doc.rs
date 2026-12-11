@@ -22,7 +22,7 @@ use blitz::{
 use fontique::Blob;
 use napi::{Env, JsValue, Result, bindgen_prelude::Object};
 use napi_derive::napi;
-use napi_helpers::{ToggleRef, WeakRef, anything::OtherRef};
+use napi_helpers::{ToggleRef, anything::OtherRef};
 use std::{
     cell::{Cell, Ref, RefCell, RefMut},
     rc::Rc,
@@ -58,7 +58,7 @@ pub struct SharedDocument {
     /// `attach_window` / `detach_window`.
     document_ref: RefCell<Option<ToggleRef>>,
     /// Weak ref to the JS Window object, for lifecycle dispatch.
-    js_window_ref: RefCell<Option<WeakRef>>,
+    window_ref: RefCell<Option<ToggleRef>>,
     /// The document's `FontFaceSet`, retained strongly: created at
     /// document initialization, returned by the `fonts` getter.
     fonts: RefCell<Option<OtherRef>>,
@@ -82,7 +82,7 @@ impl SharedDocument {
             host_dirty: Cell::new(false),
             node_cache: RefCell::new(NodeCache::new()),
             document_ref: RefCell::new(None),
-            js_window_ref: RefCell::new(None),
+            window_ref: RefCell::new(None),
             fonts: RefCell::new(None),
             env: Cell::new(None),
             attached: Cell::new(false),
@@ -145,16 +145,17 @@ impl SharedDocument {
         self.document_ref.borrow()
     }
 
-    /// Register the JS Window object, retained weakly; the lifecycle
-    /// dispatch resolves the window through this.
+    /// Register the JS Window object, retained strongly for the window's
+    /// lifetime so lifecycle dispatch can always reach it; teardown drops
+    /// the strong edge.
     pub fn set_window_ref(&self, env: &Env, window: &Object) -> Result<()> {
-        *self.js_window_ref.borrow_mut() = Some(WeakRef::new(env, window)?);
+        *self.window_ref.borrow_mut() = Some(ToggleRef::new_strong(env, window)?);
         Ok(())
     }
 
-    /// Read the JS Window object's weak ref.
-    pub fn js_window_ref(&self) -> Ref<'_, Option<WeakRef>> {
-        self.js_window_ref.borrow()
+    /// Read the JS Window object's ref.
+    pub fn window_ref(&self) -> Ref<'_, Option<ToggleRef>> {
+        self.window_ref.borrow()
     }
 
     /// Retain the document's `FontFaceSet`.
@@ -188,6 +189,9 @@ impl SharedDocument {
     /// the JS wrappers at once.
     pub fn detach_window(&self, env: &Env) -> Result<()> {
         self.window_live.set(false);
+        if let Some(r) = self.window_ref.borrow_mut().as_mut() {
+            r.make_weak(env)?;
+        }
         if let Some(r) = self.document_ref.borrow_mut().as_mut() {
             r.make_weak(env)?;
         }

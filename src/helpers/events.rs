@@ -18,11 +18,11 @@ use crate::{
     events::base::{EventLayer, EventTargetLayer},
 };
 
-/// Resolve the JS Window object from the document's weak ref.
+/// Resolve the JS Window object from the document's ref.
 pub(crate) fn resolve_window<'a>(doc: &Rc<SharedDocument>, env: &'a Env) -> Option<Object<'a>> {
-    doc.js_window_ref()
+    doc.window_ref()
         .as_ref()
-        .and_then(|weak| weak.get_value(env))
+        .and_then(|toggle| toggle.get_value(env))
 }
 
 /// Build a plain `Event` layer instance from Rust data.
