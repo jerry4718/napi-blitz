@@ -101,7 +101,11 @@ export async function bootstrap() {
   // Animation loop, driven by the window's redraw: the callback
   // re-registers on every frame until the window is closed (the pump loop
   // then exits on its own once every window is gone).
+  // let prevTick = performance.now()
   const tick = () => {
+    // const now = performance.now()
+    // console.log("tick:", now - prevTick);
+    // prevTick = now;
     if (win.closed) return
     applyLevelChange()
     loop()

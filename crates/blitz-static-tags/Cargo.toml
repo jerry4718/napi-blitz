@@ -1,0 +1,16 @@
+[package]
+name = "blitz-static-tags"
+version = "0.3.223"
+edition = "2024"
+publish = false
+
+[dependencies]
+blitz-dom = { workspace = true }
+blitz-html = { workspace = true }
+blitz-shell = { workspace = true }
+blitz-traits = { workspace = true }
+anyrender = { workspace = true }
+anyrender_vello = { workspace = true }
+anyrender_vello_gpu = { workspace = true }
+fontique = { workspace = true }
+winit = { workspace = true }

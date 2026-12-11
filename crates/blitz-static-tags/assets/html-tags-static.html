@@ -1,0 +1,962 @@
+<html lang="en">
+<head>
+    <title>Blitz HTML Tag Matrix</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+    <style>
+        body {
+            background: #f6f7fb;
+            color: #1f2937;
+            font-family: system-ui, sans-serif;
+            line-height: 1.35;
+        }
+
+        .page-header {
+            background: #111827;
+            color: white;
+            padding: 20px 24px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #d1d5db;
+        }
+
+        .matrix {
+            padding: 16px 24px 32px;
+        }
+
+        .tag-section {
+            background: white;
+            border: 1px solid #d6dbe6;
+            border-radius: 10px;
+            margin: 0 0 18px;
+            padding: 16px;
+        }
+
+        .tag-section h2 {
+            margin: 0 0 4px;
+        }
+
+        .source {
+            color: #64748b;
+            margin: 0 0 12px;
+        }
+
+        .tag-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .tag-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            min-height: 96px;
+            background: #fbfdff;
+        }
+
+        .tag-label {
+            color: #0f766e;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tag-sample {
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            min-height: 32px;
+            padding: 6px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .tag-status {
+            display: block;
+            margin-top: 8px;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        svg {
+            display: block;
+        }
+
+        input, textarea, button, select {
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+<header class="page-header"><h1>Blitz HTML Tag Matrix</h1>
+    <p>Manual visual smoke test for tags listed in Blitz's UA stylesheet and special layout branches. Press any key to
+        dump body.outerHTML.</p></header>
+<main class="matrix">
+    <section class="tag-section"><h2>Sectioning and block roots</h2>
+        <p class="source">default.css: blocks</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="article">
+                <div class="tag-label">&lt;article&gt;</div>
+                <div class="tag-sample">
+                    <article data-created-tag="article">sample article</article>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="aside">
+                <div class="tag-label">&lt;aside&gt;</div>
+                <div class="tag-sample">
+                    <aside data-created-tag="aside">sample aside</aside>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="details">
+                <div class="tag-label">&lt;details&gt;</div>
+                <div class="tag-sample">
+                    <details data-created-tag="details">sample details</details>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="div">
+                <div class="tag-label">&lt;div&gt;</div>
+                <div class="tag-sample">
+                    <div data-created-tag="div">sample div</div>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="footer">
+                <div class="tag-label">&lt;footer&gt;</div>
+                <div class="tag-sample">
+                    <footer data-created-tag="footer">sample footer</footer>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="form">
+                <div class="tag-label">&lt;form&gt;</div>
+                <div class="tag-sample">
+                    <form data-created-tag="form">sample form</form>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="header">
+                <div class="tag-label">&lt;header&gt;</div>
+                <div class="tag-sample">
+                    <header data-created-tag="header">sample header</header>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="hgroup">
+                <div class="tag-label">&lt;hgroup&gt;</div>
+                <div class="tag-sample">
+                    <hgroup data-created-tag="hgroup">sample hgroup</hgroup>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="main">
+                <div class="tag-label">&lt;main&gt;</div>
+                <div class="tag-sample">
+                    <main data-created-tag="main">sample main</main>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="nav">
+                <div class="tag-label">&lt;nav&gt;</div>
+                <div class="tag-sample">
+                    <nav data-created-tag="nav">sample nav</nav>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="search">
+                <div class="tag-label">&lt;search&gt;</div>
+                <div class="tag-sample">
+                    <search data-created-tag="search">sample search</search>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="section">
+                <div class="tag-label">&lt;section&gt;</div>
+                <div class="tag-sample">
+                    <section data-created-tag="section">sample section</section>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="summary">
+                <div class="tag-label">&lt;summary&gt;</div>
+                <div class="tag-sample">
+                    <summary data-created-tag="summary">sample summary</summary>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="p">
+                <div class="tag-label">&lt;p&gt;</div>
+                <div class="tag-sample"><p data-created-tag="p">sample p</p></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="blockquote">
+                <div class="tag-label">&lt;blockquote&gt;</div>
+                <div class="tag-sample">
+                    <blockquote data-created-tag="blockquote">sample blockquote</blockquote>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="figure">
+                <div class="tag-label">&lt;figure&gt;</div>
+                <div class="tag-sample">
+                    <figure data-created-tag="figure">sample figure</figure>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="figcaption">
+                <div class="tag-label">&lt;figcaption&gt;</div>
+                <div class="tag-sample">
+                    <figcaption data-created-tag="figcaption">sample figcaption</figcaption>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="address">
+                <div class="tag-label">&lt;address&gt;</div>
+                <div class="tag-sample">
+                    <address data-created-tag="address">sample address</address>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="center">
+                <div class="tag-label">&lt;center&gt;</div>
+                <div class="tag-sample">
+                    <center data-created-tag="center">sample center</center>
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Headings and preformatted blocks</h2>
+        <p class="source">default.css: h1-h6, pre/listing/xmp</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="h1">
+                <div class="tag-label">&lt;h1&gt;</div>
+                <div class="tag-sample"><h1 data-created-tag="h1">sample h1</h1></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="h2">
+                <div class="tag-label">&lt;h2&gt;</div>
+                <div class="tag-sample"><h2 data-created-tag="h2">sample h2</h2></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="h3">
+                <div class="tag-label">&lt;h3&gt;</div>
+                <div class="tag-sample"><h3 data-created-tag="h3">sample h3</h3></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="h4">
+                <div class="tag-label">&lt;h4&gt;</div>
+                <div class="tag-sample"><h4 data-created-tag="h4">sample h4</h4></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="h5">
+                <div class="tag-label">&lt;h5&gt;</div>
+                <div class="tag-sample"><h5 data-created-tag="h5">sample h5</h5></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="h6">
+                <div class="tag-label">&lt;h6&gt;</div>
+                <div class="tag-sample"><h6 data-created-tag="h6">sample h6</h6></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="pre">
+                <div class="tag-label">&lt;pre&gt;</div>
+                <div class="tag-sample">
+                    <pre data-created-tag="pre">sample pre</pre>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="listing">
+                <div class="tag-label">&lt;listing&gt;</div>
+                <div class="tag-sample">
+                    <listing data-created-tag="listing">sample listing</listing>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="xmp">
+                <div class="tag-label">&lt;xmp&gt;</div>
+                <div class="tag-sample">
+                    <xmp data-created-tag="xmp">sample xmp</xmp>
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Inline phrasing</h2>
+        <p class="source">default.css: inlines</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="a">
+                <div class="tag-label">&lt;a&gt;</div>
+                <div class="tag-sample"><a data-created-tag="a">sample a</a></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="abbr">
+                <div class="tag-label">&lt;abbr&gt;</div>
+                <div class="tag-sample"><abbr data-created-tag="abbr">sample abbr</abbr></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="acronym">
+                <div class="tag-label">&lt;acronym&gt;</div>
+                <div class="tag-sample"><acronym data-created-tag="acronym">sample acronym</acronym></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="b">
+                <div class="tag-label">&lt;b&gt;</div>
+                <div class="tag-sample"><b data-created-tag="b">sample b</b></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="bdi">
+                <div class="tag-label">&lt;bdi&gt;</div>
+                <div class="tag-sample">
+                    <bdi data-created-tag="bdi">sample bdi</bdi>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="bdo">
+                <div class="tag-label">&lt;bdo&gt;</div>
+                <div class="tag-sample"><bdo data-created-tag="bdo">sample bdo</bdo></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="big">
+                <div class="tag-label">&lt;big&gt;</div>
+                <div class="tag-sample"><big data-created-tag="big">sample big</big></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="br">
+                <div class="tag-label">&lt;br&gt;</div>
+                <div class="tag-sample"><br data-created-tag="br"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="cite">
+                <div class="tag-label">&lt;cite&gt;</div>
+                <div class="tag-sample"><cite data-created-tag="cite">sample cite</cite></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="code">
+                <div class="tag-label">&lt;code&gt;</div>
+                <div class="tag-sample"><code data-created-tag="code">sample code</code></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="data">
+                <div class="tag-label">&lt;data&gt;</div>
+                <div class="tag-sample">
+                    <data data-created-tag="data">sample data</data>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="del">
+                <div class="tag-label">&lt;del&gt;</div>
+                <div class="tag-sample">
+                    <del data-created-tag="del">sample del</del>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="dfn">
+                <div class="tag-label">&lt;dfn&gt;</div>
+                <div class="tag-sample"><dfn data-created-tag="dfn">sample dfn</dfn></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="em">
+                <div class="tag-label">&lt;em&gt;</div>
+                <div class="tag-sample"><em data-created-tag="em">sample em</em></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="i">
+                <div class="tag-label">&lt;i&gt;</div>
+                <div class="tag-sample"><i data-created-tag="i">sample i</i></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="ins">
+                <div class="tag-label">&lt;ins&gt;</div>
+                <div class="tag-sample">
+                    <ins data-created-tag="ins">sample ins</ins>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="kbd">
+                <div class="tag-label">&lt;kbd&gt;</div>
+                <div class="tag-sample"><kbd data-created-tag="kbd">sample kbd</kbd></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="mark">
+                <div class="tag-label">&lt;mark&gt;</div>
+                <div class="tag-sample">
+                    <mark data-created-tag="mark">sample mark</mark>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="nobr">
+                <div class="tag-label">&lt;nobr&gt;</div>
+                <div class="tag-sample">
+                    <nobr data-created-tag="nobr">sample nobr</nobr>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="q">
+                <div class="tag-label">&lt;q&gt;</div>
+                <div class="tag-sample"><q data-created-tag="q">sample q</q></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="s">
+                <div class="tag-label">&lt;s&gt;</div>
+                <div class="tag-sample"><s data-created-tag="s">sample s</s></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="samp">
+                <div class="tag-label">&lt;samp&gt;</div>
+                <div class="tag-sample"><samp data-created-tag="samp">sample samp</samp></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="small">
+                <div class="tag-label">&lt;small&gt;</div>
+                <div class="tag-sample"><small data-created-tag="small">sample small</small></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="span">
+                <div class="tag-label">&lt;span&gt;</div>
+                <div class="tag-sample"><span data-created-tag="span">sample span</span></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="strike">
+                <div class="tag-label">&lt;strike&gt;</div>
+                <div class="tag-sample"><strike data-created-tag="strike">sample strike</strike></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="strong">
+                <div class="tag-label">&lt;strong&gt;</div>
+                <div class="tag-sample"><strong data-created-tag="strong">sample strong</strong></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="sub">
+                <div class="tag-label">&lt;sub&gt;</div>
+                <div class="tag-sample"><sub data-created-tag="sub">sample sub</sub></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="sup">
+                <div class="tag-label">&lt;sup&gt;</div>
+                <div class="tag-sample"><sup data-created-tag="sup">sample sup</sup></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="time">
+                <div class="tag-label">&lt;time&gt;</div>
+                <div class="tag-sample">
+                    <time data-created-tag="time">sample time</time>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="tt">
+                <div class="tag-label">&lt;tt&gt;</div>
+                <div class="tag-sample"><tt data-created-tag="tt">sample tt</tt></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="u">
+                <div class="tag-label">&lt;u&gt;</div>
+                <div class="tag-sample"><u data-created-tag="u">sample u</u></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="var">
+                <div class="tag-label">&lt;var&gt;</div>
+                <div class="tag-sample"><var data-created-tag="var">sample var</var></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="wbr">
+                <div class="tag-label">&lt;wbr&gt;</div>
+                <div class="tag-sample">
+                    <wbr data-created-tag="wbr">
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Lists</h2>
+        <p class="source">default.css: lists</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="ul">
+                <div class="tag-label">&lt;ul&gt;</div>
+                <div class="tag-sample">
+                    <ul data-created-tag="ul">
+                        <li>disc one</li>
+                        <li>disc two</li>
+                    </ul>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="ol">
+                <div class="tag-label">&lt;ol&gt;</div>
+                <div class="tag-sample">
+                    <ol data-created-tag="ol">
+                        <li>decimal one</li>
+                        <li>decimal two</li>
+                    </ol>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="menu">
+                <div class="tag-label">&lt;menu&gt;</div>
+                <div class="tag-sample">
+                    <menu data-created-tag="menu">
+                        <li>menu one</li>
+                        <li>menu two</li>
+                    </menu>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="dir">
+                <div class="tag-label">&lt;dir&gt;</div>
+                <div class="tag-sample">
+                    <dir data-created-tag="dir">
+                        <li>dir one</li>
+                        <li>dir two</li>
+                    </dir>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="dl">
+                <div class="tag-label">&lt;dl&gt;</div>
+                <div class="tag-sample">
+                    <dl data-created-tag="dl">
+                        <dt>term</dt>
+                        <dd>description</dd>
+                    </dl>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="li">
+                <div class="tag-label">&lt;li&gt;</div>
+                <div class="tag-sample">
+                    <li data-created-tag="li">standalone list item</li>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="dt">
+                <div class="tag-label">&lt;dt&gt;</div>
+                <div class="tag-sample">
+                    <dt data-created-tag="dt">definition term</dt>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="dd">
+                <div class="tag-label">&lt;dd&gt;</div>
+                <div class="tag-sample">
+                    <dd data-created-tag="dd">definition description</dd>
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Tables</h2>
+        <p class="source">default.css: tables</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="table">
+                <div class="tag-label">&lt;table&gt;</div>
+                <div class="tag-sample">
+                    <table data-created-tag="table" border="1">
+                        <caption>caption</caption>
+                        <colgroup>
+                            <col>
+                            <col>
+                        </colgroup>
+                        <thead>
+                        <tr>
+                            <th>A</th>
+                            <th>B</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>one</td>
+                            <td>two</td>
+                        </tr>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="2">footer</td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="caption">
+                <div class="tag-label">&lt;caption&gt;</div>
+                <div class="tag-sample">
+                    <caption data-created-tag="caption">shown inside table in the table case</caption>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="colgroup">
+                <div class="tag-label">&lt;colgroup&gt;</div>
+                <div class="tag-sample">
+                    <colgroup data-created-tag="colgroup">shown inside table in the table case</colgroup>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="col">
+                <div class="tag-label">&lt;col&gt;</div>
+                <div class="tag-sample">
+                    <col data-created-tag="col">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="thead">
+                <div class="tag-label">&lt;thead&gt;</div>
+                <div class="tag-sample">
+                    <thead data-created-tag="thead">shown inside table in the table case</thead>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="tbody">
+                <div class="tag-label">&lt;tbody&gt;</div>
+                <div class="tag-sample">
+                    <tbody data-created-tag="tbody">shown inside table in the table case</tbody>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="tfoot">
+                <div class="tag-label">&lt;tfoot&gt;</div>
+                <div class="tag-sample">
+                    <tfoot data-created-tag="tfoot">shown inside table in the table case</tfoot>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="tr">
+                <div class="tag-label">&lt;tr&gt;</div>
+                <div class="tag-sample">
+                    <tr data-created-tag="tr">shown inside table in the table case</tr>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="th">
+                <div class="tag-label">&lt;th&gt;</div>
+                <div class="tag-sample">
+                    <th data-created-tag="th">shown inside table in the table case</th>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="td">
+                <div class="tag-label">&lt;td&gt;</div>
+                <div class="tag-sample">
+                    <td data-created-tag="td">shown inside table in the table case</td>
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Forms and interactive controls</h2>
+        <p class="source">construct.rs: input/textarea special layout, default form controls</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="text" value="value text"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="password" value="secret"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="email" value="value email"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="number" value="value number"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="search" value="value search"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="tel" value="value tel"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="url" value="value url"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="checkbox" value="value checkbox"
+                                               checked=""></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="radio" value="value radio" checked=""
+                                               name="tag-matrix-radio"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="button" value="value button"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="input">
+                <div class="tag-label">&lt;input&gt;</div>
+                <div class="tag-sample"><input data-created-tag="input" type="submit" value="value submit"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="textarea">
+                <div class="tag-label">&lt;textarea&gt;</div>
+                <div class="tag-sample"><textarea data-created-tag="textarea">textarea text</textarea></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="button">
+                <div class="tag-label">&lt;button&gt;</div>
+                <div class="tag-sample">
+                    <button data-created-tag="button">button text</button>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="label">
+                <div class="tag-label">&lt;label&gt;</div>
+                <div class="tag-sample"><label data-created-tag="label">label text</label></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="select">
+                <div class="tag-label">&lt;select&gt;</div>
+                <div class="tag-sample"><select data-created-tag="select">
+                    <option>option text</option>
+                </select></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="option">
+                <div class="tag-label">&lt;option&gt;</div>
+                <div class="tag-sample">
+                    <option data-created-tag="option">standalone option</option>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="optgroup">
+                <div class="tag-label">&lt;optgroup&gt;</div>
+                <div class="tag-sample">
+                    <optgroup data-created-tag="optgroup">
+                        <option>option text</option>
+                    </optgroup>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="fieldset">
+                <div class="tag-label">&lt;fieldset&gt;</div>
+                <div class="tag-sample">
+                    <fieldset data-created-tag="fieldset">
+                        <legend>legend</legend>
+                        fieldset content
+                    </fieldset>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="legend">
+                <div class="tag-label">&lt;legend&gt;</div>
+                <div class="tag-sample">
+                    <legend data-created-tag="legend">standalone legend</legend>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="output">
+                <div class="tag-label">&lt;output&gt;</div>
+                <div class="tag-sample">
+                    <output data-created-tag="output">output text</output>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="progress">
+                <div class="tag-label">&lt;progress&gt;</div>
+                <div class="tag-sample">
+                    <progress data-created-tag="progress" value="0.6">sample progress</progress>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="meter">
+                <div class="tag-label">&lt;meter&gt;</div>
+                <div class="tag-sample">
+                    <meter data-created-tag="meter" value="0.6">sample meter</meter>
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Media, replaced, and embedded</h2>
+        <p class="source">default.css: leafs/media, construct.rs: svg special branch</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="img">
+                <div class="tag-label">&lt;img&gt;</div>
+                <div class="tag-sample"><img data-created-tag="img" alt="broken image alt text"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="canvas">
+                <div class="tag-label">&lt;canvas&gt;</div>
+                <div class="tag-sample">
+                    <canvas data-created-tag="canvas">canvas element</canvas>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="svg">
+                <div class="tag-label">&lt;svg&gt;</div>
+                <div class="tag-sample">
+                    <svg data-created-tag="svg" width="80" height="40" viewbox="0 0 80 40">
+                        <rect x="4" y="4" width="72" height="32" fill="#5b8def"></rect>
+                    </svg>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="picture">
+                <div class="tag-label">&lt;picture&gt;</div>
+                <div class="tag-sample">
+                    <picture data-created-tag="picture"><img alt="picture fallback"></picture>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="video">
+                <div class="tag-label">&lt;video&gt;</div>
+                <div class="tag-sample">
+                    <video data-created-tag="video" controls="">sample video</video>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="audio">
+                <div class="tag-label">&lt;audio&gt;</div>
+                <div class="tag-sample">
+                    <audio data-created-tag="audio" controls="">sample audio</audio>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="iframe">
+                <div class="tag-label">&lt;iframe&gt;</div>
+                <div class="tag-sample">
+                    <iframe data-created-tag="iframe">iframe border only</iframe>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="object">
+                <div class="tag-label">&lt;object&gt;</div>
+                <div class="tag-sample">
+                    <object data-created-tag="object">object element</object>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="embed">
+                <div class="tag-label">&lt;embed&gt;</div>
+                <div class="tag-sample">
+                    <embed data-created-tag="embed">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="map">
+                <div class="tag-label">&lt;map&gt;</div>
+                <div class="tag-sample">
+                    <map data-created-tag="map">
+                        <area alt="map area">
+                    </map>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="area">
+                <div class="tag-label">&lt;area&gt;</div>
+                <div class="tag-sample">
+                    <area data-created-tag="area">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="source">
+                <div class="tag-label">&lt;source&gt;</div>
+                <div class="tag-sample">
+                    <source data-created-tag="source">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="track">
+                <div class="tag-label">&lt;track&gt;</div>
+                <div class="tag-sample">
+                    <track data-created-tag="track">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="param">
+                <div class="tag-label">&lt;param&gt;</div>
+                <div class="tag-sample">
+                    <param data-created-tag="param">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="hr">
+                <div class="tag-label">&lt;hr&gt;</div>
+                <div class="tag-sample">
+                    <hr data-created-tag="hr">
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Details, dialog, ruby, slots, legacy</h2>
+        <p class="source">default.css: details/dialog/ruby/marquee/slot</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="details">
+                <div class="tag-label">&lt;details&gt;</div>
+                <div class="tag-sample">
+                    <details data-created-tag="details" open="">
+                        <summary>summary text</summary>
+                        details content
+                    </details>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="dialog">
+                <div class="tag-label">&lt;dialog&gt;</div>
+                <div class="tag-sample">
+                    <dialog data-created-tag="dialog" open="">sample dialog</dialog>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="marquee">
+                <div class="tag-label">&lt;marquee&gt;</div>
+                <div class="tag-sample">
+                    <marquee data-created-tag="marquee">legacy marquee box</marquee>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="ruby">
+                <div class="tag-label">&lt;ruby&gt;</div>
+                <div class="tag-sample">
+                    <ruby data-created-tag="ruby">
+                        <rb>漢</rb>
+                        <rt>kan</rt>
+                    </ruby>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="rb">
+                <div class="tag-label">&lt;rb&gt;</div>
+                <div class="tag-sample">
+                    <rb data-created-tag="rb">ruby base</rb>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="rt">
+                <div class="tag-label">&lt;rt&gt;</div>
+                <div class="tag-sample">
+                    <rt data-created-tag="rt">ruby text</rt>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="rtc">
+                <div class="tag-label">&lt;rtc&gt;</div>
+                <div class="tag-sample">
+                    <rtc data-created-tag="rtc">ruby text container</rtc>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="rp">
+                <div class="tag-label">&lt;rp&gt;</div>
+                <div class="tag-sample">
+                    <rp data-created-tag="rp">display:none fallback parentheses</rp>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="slot">
+                <div class="tag-label">&lt;slot&gt;</div>
+                <div class="tag-sample">
+                    <slot data-created-tag="slot">display:contents</slot>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="spacer">
+                <div class="tag-label">&lt;spacer&gt;</div>
+                <div class="tag-sample">
+                    <spacer data-created-tag="spacer">legacy spacer</spacer>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="frame">
+                <div class="tag-label">&lt;frame&gt;</div>
+                <div class="tag-sample">
+                    <frame data-created-tag="frame">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="frameset">
+                <div class="tag-label">&lt;frameset&gt;</div>
+                <div class="tag-sample">
+                    <frameset data-created-tag="frameset">legacy frameset</frameset>
+                </div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+    <section class="tag-section"><h2>Metadata and hidden-by-UA elements</h2>
+        <p class="source">default.css: hidden elements</p>
+        <div class="tag-grid">
+            <article class="tag-card" data-tag="base">
+                <div class="tag-label">&lt;base&gt;</div>
+                <div class="tag-sample">
+                    <base data-created-tag="base">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="basefont">
+                <div class="tag-label">&lt;basefont&gt;</div>
+                <div class="tag-sample"><basefont data-created-tag="basefont"></div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="datalist">
+                <div class="tag-label">&lt;datalist&gt;</div>
+                <div class="tag-sample">
+                    <datalist data-created-tag="datalist">sample datalist</datalist>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="head">
+                <div class="tag-label">&lt;head&gt;</div>
+                <div class="tag-sample">
+                    <head data-created-tag="head">sample head</head>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="link">
+                <div class="tag-label">&lt;link&gt;</div>
+                <div class="tag-sample">
+                    <link data-created-tag="link">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="meta">
+                <div class="tag-label">&lt;meta&gt;</div>
+                <div class="tag-sample">
+                    <meta data-created-tag="meta">
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="noembed">
+                <div class="tag-label">&lt;noembed&gt;</div>
+                <div class="tag-sample">
+                    <noembed data-created-tag="noembed">sample noembed</noembed>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="noframes">
+                <div class="tag-label">&lt;noframes&gt;</div>
+                <div class="tag-sample">
+                    <noframes data-created-tag="noframes">sample noframes</noframes>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="noscript">
+                <div class="tag-label">&lt;noscript&gt;</div>
+                <div class="tag-sample">
+                    <noscript data-created-tag="noscript">sample noscript</noscript>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="script">
+                <div class="tag-label">&lt;script&gt;</div>
+                <div class="tag-sample">
+                    <script data-created-tag="script">sample
+                    script</script>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="style">
+                <div class="tag-label">&lt;style&gt;</div>
+                <div class="tag-sample">
+                    <style data-created-tag="style">sample style</style>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="template">
+                <div class="tag-label">&lt;template&gt;</div>
+                <div class="tag-sample">
+                    <template data-created-tag="template"></template>
+                </div>
+                <code class="tag-status">created</code></article>
+            <article class="tag-card" data-tag="title">
+                <div class="tag-label">&lt;title&gt;</div>
+                <div class="tag-sample"><title data-created-tag="title">sample title</title></div>
+                <code class="tag-status">created</code></article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

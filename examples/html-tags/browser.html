@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Blitz HTML Tag Matrix</title>
+    <style>
+        html, body { margin: 0; padding: 0; }
+    </style>
+</head>
+<body></body>
+<script>
+  var SECTIONS = [
+    {
+      title: 'Sectioning and block roots',
+      source: 'default.css: blocks',
+      cases: tags('article', 'aside', 'details', 'div', 'footer', 'form', 'header', 'hgroup', 'main', 'nav', 'search', 'section', 'summary', 'p', 'blockquote', 'figure', 'figcaption', 'address', 'center')
+    },
+    {
+      title: 'Headings and preformatted blocks',
+      source: 'default.css: h1-h6, pre/listing/xmp/plaintext',
+      cases: tags('h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'listing', 'xmp', 'plaintext')
+    },
+    {
+      title: 'Inline phrasing',
+      source: 'default.css: inlines',
+      cases: tags('a', 'abbr', 'acronym', 'b', 'bdi', 'bdo', 'big', 'br', 'cite', 'code', 'data', 'del', 'dfn', 'em', 'i', 'ins', 'kbd', 'mark', 'nobr', 'q', 's', 'samp', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'time', 'tt', 'u', 'var', 'wbr')
+    },
+    {
+      title: 'Lists',
+      source: 'default.css: lists',
+      cases: [
+        {
+          tag: 'ul',
+          build: function build(el, document1) {
+            return appendListItems(el, document1, [
+              'disc one',
+              'disc two'
+            ]);
+          }
+        },
+        {
+          tag: 'ol',
+          build: function build(el, document1) {
+            return appendListItems(el, document1, [
+              'decimal one',
+              'decimal two'
+            ]);
+          }
+        },
+        {
+          tag: 'menu',
+          build: function build(el, document1) {
+            return appendListItems(el, document1, [
+              'menu one',
+              'menu two'
+            ]);
+          }
+        },
+        {
+          tag: 'dir',
+          build: function build(el, document1) {
+            return appendListItems(el, document1, [
+              'dir one',
+              'dir two'
+            ]);
+          }
+        },
+        {
+          tag: 'dl',
+          build: function build(el, document1) {
+            return appendDefinitionList(el, document1);
+          }
+        },
+        {
+          tag: 'li',
+          note: 'standalone list item'
+        },
+        {
+          tag: 'dt',
+          note: 'definition term'
+        },
+        {
+          tag: 'dd',
+          note: "definition description"
+        }
+      ]
+    },
+    {
+      title: 'Tables',
+      source: 'default.css: tables',
+      cases: [
+        {
+          tag: 'table',
+          build: buildTable
+        },
+        {
+          tag: 'caption',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'colgroup',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'col',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'thead',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'tbody',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'tfoot',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'tr',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'th',
+          note: 'shown inside table in the table case'
+        },
+        {
+          tag: 'td',
+          note: 'shown inside table in the table case'
+        }
+      ]
+    },
+    {
+      title: 'Forms and interactive controls',
+      source: 'construct.rs: input/textarea special layout, default form controls',
+      cases: [
+        inputCase('text'),
+        inputCase('password'),
+        inputCase('email'),
+        inputCase('number'),
+        inputCase('search'),
+        inputCase('tel'),
+        inputCase('url'),
+        inputCase('checkbox'),
+        inputCase('radio'),
+        inputCase('button'),
+        inputCase('submit'),
+        {
+          tag: 'textarea',
+          build: function build(el) {
+            return el.textContent = 'textarea text';
+          }
+        },
+        {
+          tag: 'button',
+          build: function build(el) {
+            return el.textContent = 'button text';
+          }
+        },
+        {
+          tag: 'label',
+          build: function build(el) {
+            return el.textContent = 'label text';
+          }
+        },
+        {
+          tag: 'select',
+          build: appendOptions
+        },
+        {
+          tag: 'option',
+          note: 'standalone option'
+        },
+        {
+          tag: 'optgroup',
+          build: appendOptions
+        },
+        {
+          tag: 'fieldset',
+          build: appendLegend
+        },
+        {
+          tag: 'legend',
+          note: 'standalone legend'
+        },
+        {
+          tag: 'output',
+          note: 'output text'
+        },
+        {
+          tag: 'progress',
+          build: function build(el) {
+            return el.setAttribute('value', '0.6');
+          }
+        },
+        {
+          tag: 'meter',
+          build: function build(el) {
+            return el.setAttribute('value', '0.6');
+          }
+        }
+      ]
+    },
+    {
+      title: 'Media, replaced, and embedded',
+      source: 'default.css: leafs/media, construct.rs: svg special branch',
+      cases: [
+        {
+          tag: 'img',
+          build: function build(el) {
+            return el.setAttribute('alt', 'broken image alt text');
+          }
+        },
+        {
+          tag: 'canvas',
+          note: 'canvas element'
+        },
+        {
+          tag: 'svg',
+          build: buildSvg
+        },
+        {
+          tag: 'picture',
+          build: appendImageFallback
+        },
+        {
+          tag: 'video',
+          build: function build(el) {
+            return el.setAttribute('controls', '');
+          }
+        },
+        {
+          tag: 'audio',
+          build: function build(el) {
+            return el.setAttribute('controls', '');
+          }
+        },
+        {
+          tag: 'iframe',
+          note: 'iframe border only'
+        },
+        {
+          tag: 'object',
+          note: 'object element'
+        },
+        {
+          tag: 'embed',
+          note: 'embed element'
+        },
+        {
+          tag: 'map',
+          build: appendArea
+        },
+        {
+          tag: 'area',
+          note: 'display:none in UA sheet'
+        },
+        {
+          tag: 'source',
+          note: 'media child tag'
+        },
+        {
+          tag: 'track',
+          note: 'media child tag'
+        },
+        {
+          tag: 'param',
+          note: 'display:none in UA sheet'
+        },
+        {
+          tag: 'hr',
+          note: 'horizontal rule'
+        }
+      ]
+    },
+    {
+      title: 'Details, dialog, ruby, slots, legacy',
+      source: 'default.css: details/dialog/ruby/marquee/slot',
+      cases: [
+        {
+          tag: 'details',
+          build: appendDetails
+        },
+        {
+          tag: 'dialog',
+          build: function build(el) {
+            return el.setAttribute('open', '');
+          }
+        },
+        {
+          tag: 'marquee',
+          note: 'legacy marquee box'
+        },
+        {
+          tag: 'ruby',
+          build: appendRuby
+        },
+        {
+          tag: 'rb',
+          note: 'ruby base'
+        },
+        {
+          tag: 'rt',
+          note: 'ruby text'
+        },
+        {
+          tag: 'rtc',
+          note: 'ruby text container'
+        },
+        {
+          tag: 'rp',
+          note: 'display:none fallback parentheses'
+        },
+        {
+          tag: 'slot',
+          note: 'display:contents'
+        },
+        {
+          tag: 'spacer',
+          note: 'legacy spacer'
+        },
+        {
+          tag: 'frame',
+          note: 'legacy frame'
+        },
+        {
+          tag: 'frameset',
+          note: 'legacy frameset'
+        }
+      ]
+    },
+    {
+      title: 'Metadata and hidden-by-UA elements',
+      source: 'default.css: hidden elements',
+      cases: tags('base', 'basefont', 'datalist', 'head', 'link', 'meta', 'noembed', 'noframes', "noscript", "script", 'style', 'template', 'title')
+    }
+  ];
+  function renderTagMatrix(document1) {
+    var body = document1.body;
+    body.appendChild(createHeader(document1));
+    var main = document1.createElement('main');
+    main.setAttribute('class', 'matrix');
+    body.appendChild(main);
+    var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
+    try {
+      for(var _iterator = SECTIONS[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true){
+        var section = _step.value;
+        var sectionEl = document1.createElement('section');
+        sectionEl.setAttribute('class', 'tag-section');
+        var heading = document1.createElement('h2');
+        heading.textContent = section.title;
+        sectionEl.appendChild(heading);
+        var source = document1.createElement('p');
+        source.setAttribute('class', 'source');
+        source.textContent = section.source;
+        sectionEl.appendChild(source);
+        var grid = document1.createElement('div');
+        grid.setAttribute('class', 'tag-grid');
+        sectionEl.appendChild(grid);
+        var _iteratorNormalCompletion1 = true, _didIteratorError1 = false, _iteratorError1 = undefined;
+        try {
+          for(var _iterator1 = section.cases[Symbol.iterator](), _step1; !(_iteratorNormalCompletion1 = (_step1 = _iterator1.next()).done); _iteratorNormalCompletion1 = true){
+            var tagCase = _step1.value;
+            grid.appendChild(createTagCard(tagCase, document1));
+          }
+        } catch (err) {
+          _didIteratorError1 = true;
+          _iteratorError1 = err;
+        } finally{
+          try {
+            if (!_iteratorNormalCompletion1 && _iterator1.return != null) {
+              _iterator1.return();
+            }
+          } finally{
+            if (_didIteratorError1) {
+              throw _iteratorError1;
+            }
+          }
+        }
+        main.appendChild(sectionEl);
+      }
+    } catch (err) {
+      _didIteratorError = true;
+      _iteratorError = err;
+    } finally{
+      try {
+        if (!_iteratorNormalCompletion && _iterator.return != null) {
+          _iterator.return();
+        }
+      } finally{
+        if (_didIteratorError) {
+          throw _iteratorError;
+        }
+      }
+    }
+  }
+  function createHeader(document1) {
+    var header = document1.createElement('header');
+    header.setAttribute('class', 'page-header');
+    var title = document1.createElement('h1');
+    title.textContent = 'Blitz HTML Tag Matrix';
+    header.appendChild(title);
+    var summary = document1.createElement('p');
+    summary.textContent = 'Manual visual smoke test for tags listed in Blitz\'s UA stylesheet and special layout branches. Press any key to dump body.outerHTML.';
+    header.appendChild(summary);
+    return header;
+  }
+  function createTagCard(tagCase, document1) {
+    var _tagCase_note;
+    var _tagCase_build;
+    var card = document1.createElement('article');
+    card.setAttribute('class', 'tag-card');
+    card.setAttribute('data-tag', tagCase.tag);
+    var label = document1.createElement('div');
+    label.setAttribute('class', 'tag-label');
+    label.textContent = "<".concat(tagCase.tag, ">");
+    card.appendChild(label);
+    var sampleWrap = document1.createElement('div');
+    sampleWrap.setAttribute('class', 'tag-sample');
+    card.appendChild(sampleWrap);
+    var sample = document1.createElement(tagCase.tag);
+    sample.setAttribute('data-created-tag', tagCase.tag);
+    sample.textContent = (_tagCase_note = tagCase.note) !== null && _tagCase_note !== void 0 ? _tagCase_note : "sample ".concat(tagCase.tag);
+    (_tagCase_build = tagCase.build) === null || _tagCase_build === void 0 ? void 0 : _tagCase_build.call(tagCase, sample, document1);
+    sampleWrap.appendChild(sample);
+    var status = document1.createElement('code');
+    status.setAttribute('class', 'tag-status');
+    status.textContent = sample.tagName.toLowerCase() === tagCase.tag ? 'created' : "created as ".concat(sample.tagName);
+    card.appendChild(status);
+    return card;
+  }
+  function tags() {
+    for(var _len = arguments.length, names = new Array(_len), _key = 0; _key < _len; _key++){
+      names[_key] = arguments[_key];
+    }
+    return names.map(function(tag) {
+      return {
+        tag: tag
+      };
+    });
+  }
+  function inputCase(type) {
+    return {
+      tag: 'input',
+      note: "input type=".concat(type),
+      build: function build(el) {
+        el.setAttribute('type', type);
+        el.setAttribute('value', type === 'password' ? 'secret' : "value ".concat(type));
+        if (type === 'checkbox' || type === 'radio') {
+          el.setAttribute('checked', '');
+        }
+        if (type === 'radio') {
+          el.setAttribute('name', 'tag-matrix-radio');
+        }
+      }
+    };
+  }
+  function appendListItems(parent, document1, items) {
+    parent.textContent = '';
+    var _iteratorNormalCompletion = true, _didIteratorError = false, _iteratorError = undefined;
+    try {
+      for(var _iterator = items[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true){
+        var text = _step.value;
+        var li = document1.createElement('li');
+        li.textContent = text;
+        parent.appendChild(li);
+      }
+    } catch (err) {
+      _didIteratorError = true;
+      _iteratorError = err;
+    } finally{
+      try {
+        if (!_iteratorNormalCompletion && _iterator.return != null) {
+          _iterator.return();
+        }
+      } finally{
+        if (_didIteratorError) {
+          throw _iteratorError;
+        }
+      }
+    }
+  }
+  function appendDefinitionList(parent, document1) {
+    parent.textContent = '';
+    var dt = document1.createElement('dt');
+    dt.textContent = 'term';
+    var dd = document1.createElement('dd');
+    dd.textContent = "description";
+    parent.appendChild(dt);
+    parent.appendChild(dd);
+  }
+  function buildTable(table, document1) {
+    table.textContent = '';
+    table.setAttribute('border', '1');
+    var caption = document1.createElement('caption');
+    caption.textContent = 'caption';
+    table.appendChild(caption);
+    var colgroup = document1.createElement('colgroup');
+    colgroup.appendChild(document1.createElement('col'));
+    colgroup.appendChild(document1.createElement('col'));
+    table.appendChild(colgroup);
+    var thead = document1.createElement('thead');
+    var headRow = document1.createElement('tr');
+    for(var _i = 0, _iter = [
+      'A',
+      'B'
+    ]; _i < _iter.length; _i++){
+      var text = _iter[_i];
+      var th = document1.createElement('th');
+      th.textContent = text;
+      headRow.appendChild(th);
+    }
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+    var tbody = document1.createElement('tbody');
+    var bodyRow = document1.createElement('tr');
+    for(var _i1 = 0, _iter1 = [
+      'one',
+      'two'
+    ]; _i1 < _iter1.length; _i1++){
+      var text1 = _iter1[_i1];
+      var td = document1.createElement('td');
+      td.textContent = text1;
+      bodyRow.appendChild(td);
+    }
+    tbody.appendChild(bodyRow);
+    table.appendChild(tbody);
+    var tfoot = document1.createElement('tfoot');
+    var footRow = document1.createElement('tr');
+    var td1 = document1.createElement('td');
+    td1.setAttribute('colspan', '2');
+    td1.textContent = 'footer';
+    footRow.appendChild(td1);
+    tfoot.appendChild(footRow);
+    table.appendChild(tfoot);
+  }
+  function appendOptions(parent, document1) {
+    parent.textContent = '';
+    var option = document1.createElement('option');
+    option.textContent = 'option text';
+    parent.appendChild(option);
+  }
+  function appendLegend(parent, document1) {
+    parent.textContent = '';
+    var legend = document1.createElement('legend');
+    legend.textContent = 'legend';
+    parent.appendChild(legend);
+    parent.appendChild(document1.createTextNode('fieldset content'));
+  }
+  function buildSvg(svg, document1) {
+    svg.textContent = '';
+    svg.setAttribute('width', '80');
+    svg.setAttribute('height', '40');
+    svg.setAttribute('viewBox', '0 0 80 40');
+    var rect = document1.createElement('rect');
+    rect.setAttribute('x', '4');
+    rect.setAttribute('y', '4');
+    rect.setAttribute('width', '72');
+    rect.setAttribute('height', '32');
+    rect.setAttribute('fill', '#5b8def');
+    svg.appendChild(rect);
+  }
+  function appendImageFallback(parent, document1) {
+    parent.textContent = '';
+    var img = document1.createElement('img');
+    img.setAttribute('alt', 'picture fallback');
+    parent.appendChild(img);
+  }
+  function appendArea(parent, document1) {
+    parent.textContent = '';
+    var area = document1.createElement('area');
+    area.setAttribute('alt', 'map area');
+    parent.appendChild(area);
+  }
+  function appendDetails(parent, document1) {
+    parent.textContent = '';
+    parent.setAttribute('open', '');
+    var summary = document1.createElement('summary');
+    summary.textContent = 'summary text';
+    parent.appendChild(summary);
+    parent.appendChild(document1.createTextNode('details content'));
+  }
+  function appendRuby(parent, document1) {
+    parent.textContent = '';
+    var rb = document1.createElement('rb');
+    rb.textContent = '漢';
+    var rt = document1.createElement('rt');
+    rt.textContent = 'kan';
+    parent.appendChild(rb);
+    parent.appendChild(rt);
+  }
+  function installStyles(document1) {
+    var style = document1.createElement('style');
+    style.textContent = "\n    body {\n      background: #f6f7fb;\n      color: #1f2937;\n      font-family: system-ui, sans-serif;\n      line-height: 1.35;\n    }\n    .page-header {\n      background: #111827;\n      color: white;\n      padding: 20px 24px;\n    }\n    .page-header h1 { margin: 0 0 8px; }\n    .page-header p { margin: 0; color: #d1d5db; }\n    .matrix { padding: 16px 24px 32px; }\n    .tag-section {\n      background: white;\n      border: 1px solid #d6dbe6;\n      border-radius: 10px;\n      margin: 0 0 18px;\n      padding: 16px;\n    }\n    .tag-section h2 { margin: 0 0 4px; }\n    .source { color: #64748b; margin: 0 0 12px; }\n    .tag-grid {\n      display: grid;\n      grid-template-columns: repeat(4, minmax(0, 1fr));\n      gap: 10px;\n    }\n    .tag-card {\n      border: 1px solid #e2e8f0;\n      border-radius: 8px;\n      padding: 10px;\n      min-height: 96px;\n      background: #fbfdff;\n    }\n    .tag-label {\n      color: #0f766e;\n      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n      font-weight: 700;\n      margin-bottom: 8px;\n    }\n    .tag-sample {\n      border: 1px dashed #cbd5e1;\n      border-radius: 6px;\n      min-height: 32px;\n      padding: 6px;\n      overflow: hidden;\n      background: white;\n    }\n    .tag-status {\n      display: block;\n      margin-top: 8px;\n      color: #64748b;\n      font-size: 11px;\n    }\n    table { width: 100%; }\n    svg { display: block; }\n    input, textarea, button, select { max-width: 100%; }\n  ";
+    document1.head.appendChild(style);
+  }
+  installStyles(document);
+  renderTagMatrix(document);
+
+</script>
+</html>

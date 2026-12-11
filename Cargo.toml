@@ -2,7 +2,8 @@
 members = [
     "crates/napi-helpers",
     "crates/napi-inherit-proc",
-    "crates/napi-inherit-test"
+    "crates/napi-inherit-test",
+    "crates/blitz-static-tags",
 ]
 resolver = "2"
 exclude = ["external/blitz"]
@@ -81,6 +82,9 @@ blitz = { version = "=0.3.0-beta.7", default-features = false, features = ["net"
 # `blitz-dom` dependency picks up `system_fonts` too. Without this,
 # fontique does not register system fonts and text renders as empty boxes.
 blitz-dom = { version = "=0.3.0-beta.7", default-features = false, features = ["system-fonts"] }
+blitz-html = "=0.3.0-beta.7"
+blitz-shell = { version = "=0.3.0-beta.7", default-features = false, features = ["winit", "accessibility"] }
+blitz-traits = "=0.3.0-beta.7"
 # Stylo / selectors, pinned to the same versions blitz uses so the
 # trait impls in blitz-dom's private `stylo` module (which are written
 # against `&Node`) line up with the crates we call directly. The stylo
