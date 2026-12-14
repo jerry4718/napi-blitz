@@ -1,6 +1,6 @@
 [package]
 name = "blitz-static-tags"
-version = "0.3.223"
+version = "0.3.224"
 edition = "2024"
 publish = false
 

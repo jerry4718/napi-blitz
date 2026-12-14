@@ -12,7 +12,7 @@ exclude = ["external/blitz"]
 authors = ["ZhangChao <jerry4718@qq.com>"]
 edition = "2024"
 name = "napi_blitz"
-version = "0.3.223"
+version = "0.3.224"
 rust-version = "1.91.0"
 
 [lib]
