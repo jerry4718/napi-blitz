@@ -143,14 +143,14 @@ napi-build = "2.7.0"
 #blitz-shell = { path = "external/blitz/packages/blitz-shell" }
 #stylo_taffy = { path = "external/blitz/packages/stylo_taffy" }
 
-blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
-blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
-blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
-blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
-blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
-blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
-blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
-stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "0b16c296e1e64173009381396f24223344f62d95" }
+blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
 
 #taffy = { path = "external/taffy" }
 
