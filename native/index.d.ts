@@ -125,6 +125,13 @@ interface CompositionEventMap {
   composition: CompositionEvent;
 }
 
+/** Clipboard events: `ClipboardEvent` (extends `Event`). */
+interface ClipboardEventMap {
+  copy: ClipboardEvent;
+  cut: ClipboardEvent;
+  paste: ClipboardEvent;
+}
+
 /** Focus events. */
 interface FocusEventMap {
   focus: FocusEvent;
@@ -187,6 +194,7 @@ interface ElementEventMap
     KeyboardEventMap,
     InputEventMap,
     CompositionEventMap,
+    ClipboardEventMap,
     FocusEventMap,
     WheelEventMap,
     UIEventMap,
@@ -655,6 +663,12 @@ export declare class CharacterDataClass extends Node {
   get previousElementSibling(): Element | null
   /** `CharacterData.appendData` — append to the node's text. */
   appendData(data: string): void
+}
+
+/** Own block of the `ClipboardEvent` class. */
+export declare class ClipboardEventClass extends Event {
+  constructor()
+  get clipboardData(): DataTransfer
 }
 
 /** Own block of the `Comment` class. */
@@ -1339,6 +1353,10 @@ export declare const BlitzApp: ClassType<typeof BlitzAppClass>;
 export type CharacterData = InstanceType<typeof CharacterDataClass>;
 
 export declare const CharacterData: ClassType<typeof CharacterDataClass>;
+
+export type ClipboardEvent = InstanceType<typeof ClipboardEventClass>;
+
+export declare const ClipboardEvent: ClassType<typeof ClipboardEventClass>;
 
 export type Comment = InstanceType<typeof CommentClass>;
 

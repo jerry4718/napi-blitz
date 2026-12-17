@@ -18,10 +18,12 @@ mod pointer_event;
 mod submit_event;
 mod touch_event;
 mod drag_event;
+mod clipboard_event;
 mod transition_event;
 mod wheel_event;
 
 pub(crate) use animation_event::AnimationEventLayer;
+pub(crate) use clipboard_event::ClipboardEventLayer;
 pub(crate) use composition_event::CompositionEventLayer;
 pub(crate) use drag_event::{DataTransferLayer, DragEventLayer};
 pub(crate) use focus_event::FocusEventLayer;
@@ -133,7 +135,9 @@ pub(crate) fn build_event<'env>(
         DomEventData::Focus(_)
         | DomEventData::Blur(_)
         | DomEventData::FocusIn(_)
-        | DomEventData::FocusOut(_) => {
+        | DomEventData::FocusOut(_)
+        | DomEventData::WindowFocus
+        | DomEventData::WindowBlur => {
             from_chain!(
                 (FocusEventLayer, env),
                 event,
@@ -244,6 +248,42 @@ pub(crate) fn build_event<'env>(
                 event,
                 SubmitEventLayer { submitter },
             )
+        }
+        DomEventData::BeforeInput(e) => {
+            from_chain!(
+                (InputEventLayer, env),
+                event,
+                UIEventLayer::default(),
+                InputEventLayer {
+                    data: e.data.as_deref().unwrap_or_default().to_string(),
+                },
+            )
+        }
+        DomEventData::CompositionStart(e)
+        | DomEventData::CompositionUpdate(e)
+        | DomEventData::CompositionEnd(e) => {
+            from_chain!(
+                (CompositionEventLayer, env),
+                event,
+                UIEventLayer::default(),
+                CompositionEventLayer {
+                    data: e.data.to_string(),
+                },
+            )
+        }
+        DomEventData::WindowResize(_) => {
+            from_chain!((UIEventLayer, env), event, UIEventLayer::default())
+        }
+        DomEventData::Copy(e) | DomEventData::Cut(e) | DomEventData::Paste(e) => {
+            let clipboard_data = DataTransferLayer::from_arc(env, &e.clipboard_data)?;
+            from_chain!(
+                (ClipboardEventLayer, env),
+                event,
+                ClipboardEventLayer { clipboard_data },
+            )
+        }
+        DomEventData::Select(_) | DomEventData::Reset(_) | DomEventData::SelectStart => {
+            from_chain!((EventLayer, env), event)
         }
         // `scroll`/`scrollend` are plain events and `resize` a UIEvent, none
         // carries members of its own; the Apple keybinding notification is

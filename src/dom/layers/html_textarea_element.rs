@@ -49,13 +49,6 @@ impl HTMLTextAreaElementLayer {
             drop(mutator);
         }
         drop(base);
-
-        let mut base = self.shared_doc.base_mut();
-        base.with_text_input(self.node_id, |mut driver| {
-            driver.editor.set_text(&value);
-            driver.refresh_layout();
-        });
-        drop(base);
         self.shared_doc.mark_host_dirty();
     }
 

@@ -90,8 +90,8 @@ blitz-traits = "=0.3.0-beta.7"
 # against `&Node`) line up with the crates we call directly. The stylo
 # crate's lib name is `style`, so we import it under that name to match
 # blitz's own usage.
-style = { version = "~0.25.0", package = "stylo" }
-selectors = { version = "~0.43.0", package = "selectors" }
+style = { version = "~0.26.0", package = "stylo" }
+selectors = { version = "~0.44.0", package = "selectors" }
 
 anyrender = { version = "~0.16.0" }
 anyrender_skia = { version = "~0.14.0" }
@@ -143,14 +143,14 @@ napi-build = "2.7.0"
 #blitz-shell = { path = "external/blitz/packages/blitz-shell" }
 #stylo_taffy = { path = "external/blitz/packages/stylo_taffy" }
 
-blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
-blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
-blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
-blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
-blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
-blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
-blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
-stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "e3900eb135f14b92b77d85119f6a0406022236bc" }
+blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
 
 #taffy = { path = "external/taffy" }
 

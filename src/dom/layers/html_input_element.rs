@@ -48,13 +48,6 @@ impl HTMLInputElementLayer {
             drop(mutator);
         }
         drop(state);
-
-        let mut state = self.shared_doc.base_mut();
-        state.with_text_input(self.node_id, |mut driver| {
-            driver.editor.set_text(&value);
-            driver.refresh_layout();
-        });
-        drop(state);
         self.shared_doc.mark_host_dirty();
     }
 

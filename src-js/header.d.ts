@@ -125,6 +125,13 @@ interface CompositionEventMap {
   composition: CompositionEvent;
 }
 
+/** Clipboard events: `ClipboardEvent` (extends `Event`). */
+interface ClipboardEventMap {
+  copy: ClipboardEvent;
+  cut: ClipboardEvent;
+  paste: ClipboardEvent;
+}
+
 /** Focus events. */
 interface FocusEventMap {
   focus: FocusEvent;
@@ -187,6 +194,7 @@ interface ElementEventMap
     KeyboardEventMap,
     InputEventMap,
     CompositionEventMap,
+    ClipboardEventMap,
     FocusEventMap,
     WheelEventMap,
     UIEventMap,
