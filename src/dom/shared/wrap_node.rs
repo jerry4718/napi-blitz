@@ -87,7 +87,8 @@ pub fn wrap_node<'a>(
             (HTMLDocumentLayer, env),
             ..base_layer,
             DocumentLayer {
-                shared: shared_doc.clone()
+                shared: shared_doc.clone(),
+                selection: RefCell::new(None),
             },
             HTMLDocumentLayer {},
         )?;

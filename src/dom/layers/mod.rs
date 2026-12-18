@@ -17,6 +17,7 @@ pub(crate) mod html_html_element;
 pub(crate) mod html_body_element;
 pub(crate) mod html_input_element;
 pub(crate) mod html_textarea_element;
+pub(crate) mod selection;
 pub(crate) mod document;
 pub(crate) mod html_document;
 pub(crate) mod style_handler;

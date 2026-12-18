@@ -282,7 +282,12 @@ pub(crate) fn build_event<'env>(
                 ClipboardEventLayer { clipboard_data },
             )
         }
-        DomEventData::Select(_) | DomEventData::Reset(_) | DomEventData::SelectStart => {
+        DomEventData::Select(_)
+        | DomEventData::Reset(_)
+        | DomEventData::SelectStart
+        | DomEventData::SelectionChange
+        | DomEventData::Load
+        | DomEventData::Error => {
             from_chain!((EventLayer, env), event)
         }
         // `scroll`/`scrollend` are plain events and `resize` a UIEvent, none

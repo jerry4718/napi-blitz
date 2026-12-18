@@ -1,13 +1,16 @@
 //! The `Document` layer — document-level queries and node creation.
 
-use std::rc::Rc;
+use std::{cell::RefCell, rc::Rc};
 
 use blitz::dom::{Attribute as BlitzAttribute, LocalName, Node, local_name};
 use napi::{Env, Error, Result};
-use napi_helpers::inherits::{Constructed, LayerRef, Super, proc::layer};
+use napi_helpers::inherits::{Constructed, LayerRef, Super, from_chain, proc::layer};
 
 use crate::dom::{
-    layers::{comment::CommentLayer, element::ElementLayer, node::NodeLayer, text::TextLayer},
+    layers::{
+        comment::CommentLayer, element::ElementLayer, node::NodeLayer, selection::SelectionLayer,
+        text::TextLayer,
+    },
     shared::{
         doc::SharedDocument,
         ops::{AttrInit, make_qual_name},
@@ -21,6 +24,7 @@ use crate::dom::{
 #[layer]
 pub struct DocumentLayer {
     pub(crate) shared: Rc<SharedDocument>,
+    pub(crate) selection: RefCell<Option<LayerRef<SelectionLayer>>>,
 }
 
 #[layer(js_name = "Document")]
@@ -71,6 +75,22 @@ impl DocumentLayer {
             .get_element_by_id(&id)
             .map(|node_id| wrap_node_ref(&self.shared, env, node_id))
             .transpose()
+    }
+
+    /// `document.getSelection()` — the document's `Selection`, created on
+    /// first access and reused afterwards.
+    #[layer]
+    fn get_selection(&self, env: &Env) -> Result<LayerRef<SelectionLayer>> {
+        if let Some(selection) = self.selection.borrow().clone() {
+            return Ok(selection);
+        }
+        let object = from_chain!(
+            (SelectionLayer, env),
+            SelectionLayer::new(Rc::clone(&self.shared)),
+        )?;
+        let selection = LayerRef::<SelectionLayer>::new(env, &object)?;
+        *self.selection.borrow_mut() = Some(selection.clone());
+        Ok(selection)
     }
 
     #[layer]

@@ -721,6 +721,11 @@ export declare class DocumentClass extends Node {
   querySelector(selector: string): Element | null
   querySelectorAll(selector: string): Array<Element>
   getElementById(id: string): Element | null
+  /**
+   * `document.getSelection()` — the document's `Selection`, created on
+   * first access and reused afterwards.
+   */
+  getSelection(): Selection
   getElementsByTagName(name: string): Array<Element>
   getElementsByClassName(className: string): Array<Element>
   createElement(localName: string, namespace?: string | undefined | null, attrs?: Array<AttrInit> | undefined | null): Element
@@ -1130,6 +1135,16 @@ export declare class PointerEventClass extends MouseEvent {
   get pointerType(): string
 }
 
+/** Own block of the `Selection` class. */
+export declare class SelectionClass {
+  constructor()
+  /** `selection.setBaseAndExtent(anchorNode, anchorOffset, focusNode, focusOffset)` */
+  setBaseAndExtent(anchorNode: object, anchorOffset: number, focusNode: object, focusOffset: number): void
+  toString(): string
+  removeAllRanges(): void
+  empty(): void
+}
+
 /**
  * Own block of the `style` Proxy handler. Holds the element it serves
  * and its lazily-built CSSOM method slots.
@@ -1453,6 +1468,10 @@ export declare const Node: ClassType<typeof NodeClass>;
 export type PointerEvent = InstanceType<typeof PointerEventClass>;
 
 export declare const PointerEvent: ClassType<typeof PointerEventClass>;
+
+export type Selection = InstanceType<typeof SelectionClass>;
+
+export declare const Selection: ClassType<typeof SelectionClass>;
 
 export type StyleHandler = InstanceType<typeof StyleHandlerClass>;
 

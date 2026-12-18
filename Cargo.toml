@@ -76,15 +76,15 @@ napi-inherit-proc = { path = "crates/napi-inherit-proc" }
 
 winit = "=0.31.0-beta.5"
 
-blitz = { version = "=0.3.0-beta.7", default-features = false, features = ["net"] }
+blitz = { version = "=0.3.0-beta.8", default-features = false, features = ["net"] }
 # Depend on blitz-dom directly with `system_fonts` enabled. Cargo unifies
 # features across all dependents, so the `blitz` crate's internal
 # `blitz-dom` dependency picks up `system_fonts` too. Without this,
 # fontique does not register system fonts and text renders as empty boxes.
-blitz-dom = { version = "=0.3.0-beta.7", default-features = false, features = ["system-fonts"] }
-blitz-html = "=0.3.0-beta.7"
-blitz-shell = { version = "=0.3.0-beta.7", default-features = false, features = ["winit", "accessibility"] }
-blitz-traits = "=0.3.0-beta.7"
+blitz-dom = { version = "=0.3.0-beta.8", default-features = false, features = ["system-fonts"] }
+blitz-html = "=0.3.0-beta.8"
+blitz-shell = { version = "=0.3.0-beta.8", default-features = false, features = ["winit", "accessibility"] }
+blitz-traits = "=0.3.0-beta.8"
 # Stylo / selectors, pinned to the same versions blitz uses so the
 # trait impls in blitz-dom's private `stylo` module (which are written
 # against `&Node`) line up with the crates we call directly. The stylo
@@ -143,14 +143,14 @@ napi-build = "2.7.0"
 #blitz-shell = { path = "external/blitz/packages/blitz-shell" }
 #stylo_taffy = { path = "external/blitz/packages/stylo_taffy" }
 
-blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
-blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
-blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
-blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
-blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
-blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
-blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
-stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "ebcb06aa271e848712c136421a0d0390d4034de1" }
+blitz = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
+blitz-dom = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
+blitz-html = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
+blitz-net = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
+blitz-paint = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
+blitz-shell = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
+stylo_taffy = { git = "https://github.com/DioxusLabs/blitz.git", rev = "f3e1f422d83778d62e88aeb1641abe571bd9a7dd" }
 
 #taffy = { path = "external/taffy" }
 
